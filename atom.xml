@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://cloudqht.github.io/"/>
-  <updated>2022-10-29T13:47:23.251Z</updated>
+  <updated>2022-11-13T06:35:40.839Z</updated>
   <id>https://cloudqht.github.io/</id>
   
   <author>
@@ -15,6 +15,33 @@
   </author>
   
   <generator uri="http://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>jgit remote pull 时错误</title>
+    <link href="https://cloudqht.github.io/2022/11/13/jgit-remote-pull-%E6%97%B6%E9%94%99%E8%AF%AF/"/>
+    <id>https://cloudqht.github.io/2022/11/13/jgit-remote-pull-时错误/</id>
+    <published>2022-11-13T05:49:19.000Z</published>
+    <updated>2022-11-13T06:35:40.839Z</updated>
+    
+    <content type="html"><![CDATA[<p>该错误出现在调用jgit pull push等操作remote branch时</p><p>具体报错为：</p><figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-tag">org</span><span class="selector-class">.eclipse</span><span class="selector-class">.jgit</span><span class="selector-class">.api</span><span class="selector-class">.errors</span><span class="selector-class">.TransportException</span>: <span class="selector-tag">cannot</span> <span class="selector-tag">open</span> <span class="selector-tag">git-upload-pack</span></span><br></pre></td></tr></table></figure><figure class="highlight css"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="selector-tag">java</span><span class="selector-class">.security</span><span class="selector-class">.InvalidAlgorithmParameterException</span>: <span class="selector-tag">the</span> <span class="selector-tag">trustAnchors</span> <span class="selector-tag">parameter</span> <span class="selector-tag">must</span> <span class="selector-tag">be</span> <span class="selector-tag">non-empty</span></span><br></pre></td></tr></table></figure><p>原因：</p><p><a href="https://stackoverflow.com/questions/4764611/java-security-invalidalgorithmparameterexception-the-trustanchors-parameter-mus" target="_blank" rel="noopener">https://stackoverflow.com/questions/4764611/java-security-invalidalgorithmparameterexception-the-trustanchors-parameter-mus</a></p><p>解决方法为更换jdk版本</p>]]></content>
+    
+    <summary type="html">
+    
+      
+      
+        &lt;p&gt;该错误出现在调用jgit pull push等操作remote branch时&lt;/p&gt;
+&lt;p&gt;具体报错为：&lt;/p&gt;
+&lt;figure class=&quot;highlight css&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;l
+      
+    
+    </summary>
+    
+      <category term="coding" scheme="https://cloudqht.github.io/categories/coding/"/>
+    
+    
+      <category term="coding" scheme="https://cloudqht.github.io/tags/coding/"/>
+    
+  </entry>
   
   <entry>
     <title>日照涛掩 龙舞刀妖</title>
@@ -90,32 +117,6 @@
     </summary>
     
       <category term="小说" scheme="https://cloudqht.github.io/categories/%E5%B0%8F%E8%AF%B4/"/>
-    
-    
-      <category term="小说" scheme="https://cloudqht.github.io/tags/%E5%B0%8F%E8%AF%B4/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>杀手·价值连城的幸运</title>
-    <link href="https://cloudqht.github.io/2022/04/05/%E6%9D%80%E6%89%8B%C2%B7%E4%BB%B7%E5%80%BC%E8%BF%9E%E5%9F%8E%E7%9A%84%E5%B9%B8%E8%BF%90/"/>
-    <id>https://cloudqht.github.io/2022/04/05/杀手·价值连城的幸运/</id>
-    <published>2022-04-05T14:21:07.000Z</published>
-    <updated>2022-09-25T03:26:32.460Z</updated>
-    
-    <content type="html"><![CDATA[<p>幸运之神啊，虽然我已放弃了爱情，但，如果还能反悔的话，请保佑我明天下午有一场幸福美好的约会。</p><p>寂寞的人，怕的不是寂寞。而是不知不觉习惯了孤独。</p><p>过几年，他会慢慢忘记他需要交一个女朋友。</p><p>再过几年，床底下的蝉堡就会厚得像一本字典。</p><p>再过得了几年，如果没有被杀死，他会成为一个杀手传奇。然后很寂寞。</p><p>寂寞到，只是杀人再也不够了。</p>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;p&gt;幸运之神啊，虽然我已放弃了爱情，但，如果还能反悔的话，请保佑我明天下午有一场幸福美好的约会。&lt;/p&gt;
-&lt;p&gt;寂寞的人，怕的不是寂寞。而是不知不觉习惯了孤独。&lt;/p&gt;
-&lt;p&gt;过几年，他会慢慢忘记他需要交一个女朋友。&lt;/p&gt;
-&lt;p&gt;再过几年，床底下的蝉堡就会厚得像一本字典。&lt;/
-      
-    
-    </summary>
     
     
       <category term="小说" scheme="https://cloudqht.github.io/tags/%E5%B0%8F%E8%AF%B4/"/>
