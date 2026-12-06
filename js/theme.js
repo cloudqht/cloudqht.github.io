@@ -160,15 +160,23 @@
     var content = $('#post-content');
     if (!content) return;
 
-    var blocks = $$('figure.highlight, pre', content);
+    // 只处理顶层代码块：figure.highlight 本身，或不位于 figure.highlight 内的独立 pre。
+    // 不能直接用 'figure.highlight, pre'，否则 figure 内部的行号 pre 和代码 pre
+    // 会被各处理一次，导致一个代码块出现 3 个复制按钮。
+    var blocks = $$('figure.highlight, pre', content).filter(function (el) {
+      // figure.highlight 保留；pre 只有在 figure.highlight 内部时才排除
+      if (el.tagName === 'FIGURE') return true;
+      return !(el.parentNode && el.parentNode.closest && el.parentNode.closest('figure.highlight'));
+    });
 
     blocks.forEach(function (block) {
       // figure.highlight 里取 .code pre；普通 pre 直接用
       var target = block.tagName === 'PRE' ? block : $('td.code pre', block) || $('pre', block);
       if (!target) return;
 
-      // 避免重复包裹
+      // 避免重复包裹（theme.js 可能被重复执行，例如 pjax / 手动重载）
       if (block.parentNode && block.parentNode.classList && block.parentNode.classList.contains('code-wrap')) return;
+      if ($('.copy-btn', block.parentNode)) return;
 
       var wrap = doc.createElement('div');
       wrap.className = 'code-wrap';

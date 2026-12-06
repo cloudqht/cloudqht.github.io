@@ -541,54 +541,76 @@ html[data-theme='dark'] {
   --hl-deletion-bg: rgba(224, 108, 117, 0.12);
 }
 
+/* 注意：hexo-util 在 hljs:true 时输出的 class 带 hljs- 前缀
+   （hljs-keyword / hljs-string / hljs-title.function_ …），
+   hljs:false 时输出不带前缀的兼容类名。两套都要覆盖。 */
+.post-content figure.highlight .hljs-keyword,
 .post-content figure.highlight .keyword,
 .post-content figure.highlight .selector-tag,
 .post-content figure.highlight .doctag,
 .post-content figure.highlight .formula { color: var(--hl-keyword); }
 
+.post-content figure.highlight .hljs-string,
 .post-content figure.highlight .string,
 .post-content figure.highlight .regexp,
 .post-content figure.highlight .char,
 .post-content figure.highlight .quote { color: var(--hl-string); }
 
+.post-content figure.highlight .hljs-number,
 .post-content figure.highlight .number,
 .post-content figure.highlight .attr,
 .post-content figure.highlight .template-variable { color: var(--hl-number); }
 
+.post-content figure.highlight .hljs-comment,
 .post-content figure.highlight .comment,
 .post-content figure.highlight .meta { color: var(--hl-comment); font-style: italic; }
 
+.post-content figure.highlight .hljs-title,
+.post-content figure.highlight .hljs-title.function_,
+.post-content figure.highlight .hljs-title.class_,
 .post-content figure.highlight .title,
 .post-content figure.highlight .title.function_,
 .post-content figure.highlight .title.class_,
 .post-content figure.highlight .section,
 .post-content figure.highlight .name { color: var(--hl-title); }
 
+.post-content figure.highlight .hljs-built_in,
 .post-content figure.highlight .built_in,
+.post-content figure.highlight .hljs-type,
 .post-content figure.highlight .type,
 .post-content figure.highlight .class .title { color: var(--hl-builtin); }
 
+.post-content figure.highlight .hljs-literal,
 .post-content figure.highlight .literal,
+.post-content figure.highlight .hljs-symbol,
 .post-content figure.highlight .symbol,
 .post-content figure.highlight .bullet,
 .post-content figure.highlight .link { color: var(--hl-literal); }
 
+.post-content figure.highlight .hljs-variable,
 .post-content figure.highlight .variable,
 .post-content figure.highlight .selector-id { color: var(--hl-variable); }
 
+.post-content figure.highlight .hljs-params,
 .post-content figure.highlight .params,
+.post-content figure.highlight .hljs-operator,
 .post-content figure.highlight .operator,
+.post-content figure.highlight .hljs-punctuation,
 .post-content figure.highlight .punctuation { color: inherit; }
 
+.post-content figure.highlight .hljs-addition,
 .post-content figure.highlight .addition {
   color: var(--hl-string);
   background: var(--hl-addition-bg);
 }
+.post-content figure.highlight .hljs-deletion,
 .post-content figure.highlight .deletion {
   color: var(--hl-variable);
   background: var(--hl-deletion-bg);
 }
+.post-content figure.highlight .hljs-emphasis,
 .post-content figure.highlight .emphasis { font-style: italic; }
+.post-content figure.highlight .hljs-strong,
 .post-content figure.highlight .strong { font-weight: 700; }
 
 /* 代码块复制按钮 */
