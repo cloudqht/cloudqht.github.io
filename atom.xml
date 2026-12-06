@@ -10,7 +10,24 @@
   <rights>All rights reserved 2026, cloudqht</rights>
   <subtitle>都付了黄卷与青灯</subtitle>
   <title>九华龙吟阁</title>
-  <updated>2026-12-06T09:19:03.648Z</updated>
+  <updated>2026-12-06T11:08:06.171Z</updated>
+  <entry>
+    <author>
+      <name>cloudqht</name>
+    </author>
+    <category term="日常" scheme="https://cloudqht.github.io/categories/%E6%97%A5%E5%B8%B8/"/>
+    <content>
+      <![CDATA[<p>ai大人升级了我的博客，主题也给我重写了，感谢ai大人</p>]]>
+    </content>
+    <id>https://cloudqht.github.io/2026/12/06/hexo8%E6%B5%8B%E8%AF%95/</id>
+    <link href="https://cloudqht.github.io/2026/12/06/hexo8%E6%B5%8B%E8%AF%95/"/>
+    <published>2026-12-06T11:07:35.000Z</published>
+    <summary>
+      <![CDATA[<p>ai大人升级了我的博客，主题也给我重写了，感谢ai大人</p>]]>
+    </summary>
+    <title>hexo8测试</title>
+    <updated>2026-12-06T11:08:06.171Z</updated>
+  </entry>
   <entry>
     <author>
       <name>cloudqht</name>
@@ -368,24 +385,5 @@
     </summary>
     <title>回溯算法</title>
     <updated>2026-12-06T10:16:33.298Z</updated>
-  </entry>
-  <entry>
-    <author>
-      <name>cloudqht</name>
-    </author>
-    <category term="数据库" scheme="https://cloudqht.github.io/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
-    <content>
-      <![CDATA[<p>1.所有非主属性对每一个候选键都是完全函数依赖； </p><p>2.所有的主属性对每一个不包含它的候选键，也是完全函数依赖； </p><p>3.没有任何属性完全函数依赖于非候选键的任何一组属性。</p>]]>
-    </content>
-    <id>https://cloudqht.github.io/2019/03/21/BCNF/</id>
-    <link href="https://cloudqht.github.io/2019/03/21/BCNF/"/>
-    <published>2019-03-21T14:30:46.000Z</published>
-    <summary>
-      <![CDATA[<p>1.所有非主属性对每一个候选键都是完全函数依赖； </p>
-<p>2.所有的主属性对每一个不包含它的候选键，也是完全函数依赖； </p>
-<p>3.没有任何属性完全函数依赖于非候选键的任何一组属性。</p>]]>
-    </summary>
-    <title>BCNF</title>
-    <updated>2022-09-25T03:26:32.458Z</updated>
   </entry>
 </feed>
