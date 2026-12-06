@@ -1,11 +1,273 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta name="generator" content="Hexo 3.9.0"><meta http-equiv="content-type" content="text/html; charset=utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport"><meta content="yes" name="apple-mobile-web-app-capable"><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"><meta content="telephone=no" name="format-detection"><meta name="description"><title>二叉树的遍历 | 九华龙吟阁</title><link rel="stylesheet" type="text/css" href="/css/style.css?v=1.0.0"><link rel="stylesheet" type="text/css" href="//lib.baomitu.com/normalize/latest/normalize.min.css"><link rel="stylesheet" type="text/css" href="//lib.baomitu.com/pure/latest/pure-min.min.css"><link rel="stylesheet" type="text/css" href="//lib.baomitu.com/pure/latest/grids-responsive-min.min.css"><link rel="stylesheet" href="//lib.baomitu.com/font-awesome/4.7.0/css/font-awesome.min.css"><script type="text/javascript" src="//lib.baomitu.com/jquery/latest/jquery.min.js"></script><link rel="icon" mask sizes="any" href="/favicon.ico"><link rel="Shortcut Icon" type="image/x-icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="apple-touch-icon-precomposed" href="/apple-touch-icon.png"><link rel="alternate" type="application/atom+xml" href="/atom.xml"><script type="text/javascript" src="//lib.baomitu.com/clipboard.js/latest/clipboard.min.js"></script><script type="text/javascript" src="//lib.baomitu.com/toastr.js/latest/toastr.min.js"></script><link rel="stylesheet" href="//lib.baomitu.com/toastr.js/latest/toastr.min.css"></head><body><div class="body_container"><div id="header"><div class="site-name"><h1 class="hidden">二叉树的遍历</h1><a id="logo" href="/.">九华龙吟阁</a><p class="description">都付了黄卷与青灯</p></div><div id="nav-menu"><a class="current" href="/."><i class="fa fa-home"> 首页</i></a><a href="/archives/"><i class="fa fa-archive"> 归档</i></a><a href="/about/"><i class="fa fa-user"> 关于</i></a><a href="/atom.xml"><i class="fa fa-rss"> 订阅</i></a></div></div><div class="pure-g" id="layout"><div class="pure-u-1 pure-u-md-3-4"><div class="content_container"><div class="post"><h1 class="post-title">二叉树的遍历</h1><div class="post-meta">2018-09-23<span> | </span><span class="category"><a href="/categories/数据结构/">数据结构</a></span></div><div class="post-content"><h1 id="后序遍历"><a href="#后序遍历" class="headerlink" title="后序遍历"></a>后序遍历</h1><ul>
-<li><h2 id="后序非递归遍历"><a href="#后序非递归遍历" class="headerlink" title="后序非递归遍历"></a>后序非递归遍历</h2><code>利用栈进行非递归遍历。</code><br>算法思想：因为后序非递归遍历二叉树的顺序是先访问左子树，再访问右子树，最后访问根结点，用堆栈存储结点，必须分清返回根结点时，是从左子树返回的，还是从右子树返回的。故要使用辅助指针 r，其指向最近访问过的结点。 <figure class="highlight xl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">void PostOrder(Bitree T)&#123; </span><br><span class="line">	InitStack(S); </span><br><span class="line">	p=T; </span><br><span class="line">	r=NULL;		<span class="comment">//标志指针 </span></span><br><span class="line">	<span class="keyword">while</span>(p||!isEmpty(S))&#123; </span><br><span class="line">		<span class="keyword">if</span>(p)&#123;	<span class="comment">//走到最左边 </span></span><br><span class="line">			push(S,p);	<span class="comment">//结点入栈</span></span><br><span class="line">		&#125;<span class="keyword">else</span>&#123;</span><br><span class="line">			GetTop(S,p);	<span class="comment">//取栈顶结点</span></span><br><span class="line">			<span class="function"><span class="title">if</span>(p-&gt;</span><span class="function"><span class="title">rchild</span>&amp;&amp;p-&gt;</span>rchild!=r)&#123;</span><br><span class="line">				<span class="function"><span class="title">p</span>=p-&gt;</span>rchild;	<span class="comment">//转向右</span></span><br><span class="line">				push(S,p);</span><br><span class="line">				<span class="function"><span class="title">p</span>=p-&gt;</span>lchild;	<span class="comment">//再向左</span></span><br><span class="line">				</span><br><span class="line">			&#125;<span class="keyword">else</span>&#123;</span><br><span class="line">				pop(S,p);</span><br><span class="line">				visit(p);</span><br><span class="line">				r=p;	<span class="comment">//指向最近访问的结点</span></span><br><span class="line">				p=NULL;</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;<span class="comment">//else</span></span><br><span class="line">	&#125;<span class="comment">//while</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</li>
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+
+
+
+<title>二叉树的遍历 · 九华龙吟阁</title>
+<meta name="description" content="遍履城山不求仙，独羁花月欲穷年。">
+<meta name="author" content="cloudqht">
+<meta name="keywords" content="博客, Java, 算法, 随笔">
+<meta name="generator" content="Hexo">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="二叉树的遍历 · 九华龙吟阁">
+<meta property="og:description" content="遍履城山不求仙，独羁花月欲穷年。">
+<meta property="og:url" content="https://cloudqht.github.io/2018/09/23/%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/">
+<meta property="og:site_name" content="九华龙吟阁">
+<meta property="article:published_time" content="2018-09-23T13:50:18.000Z">
+
+<link rel="canonical" href="https://cloudqht.github.io/2018/09/23/%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
+
+<link rel="stylesheet" href="/css/style.css?v=1.0.0">
+
+
+<style>
+  :root {
+    --accent: #01579f;
+    --font-sans: &#34;PingFang SC&#34;, &#34;Helvetica Neue&#34;, &#34;Segoe UI&#34;, &#34;Hiragino Sans GB&#34;, &#34;Source Han Sans CN&#34;, &#34;Microsoft YaHei&#34;, &#34;STHeiti&#34;, &#34;WenQuanYi Micro Hei&#34;, sans-serif;
+    --font-serif: &#34;Noto Serif SC&#34;, &#34;Songti SC&#34;, &#34;Times New Roman&#34;, Cambria, Georgia, &#34;STSong&#34;, serif;
+    --font-mono: Menlo, Consolas, &#34;SF Mono&#34;, &#34;JetBrains Mono&#34;, &#34;Courier New&#34;, monospace;
+  }
+</style>
+
+<!-- 在样式加载前应用已保存的深色模式，避免闪白 -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme-mode');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  
+  <div class="reading-progress" id="reading-progress"><span></span></div>
+  
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand">
+        <a class="brand-logo" href="/">九华龙吟阁</a>
+        
+        <p class="brand-sub">都付了黄卷与青灯</p>
+        
+      </div>
+
+      <nav class="nav" id="nav">
+        
+        <a class="nav-item" href="/">
+          <svg class="ico ico-home" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>首页</span>
+        </a>
+        
+        <a class="nav-item" href="/archives/">
+          <svg class="ico ico-archive" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M4.5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h12A1.5 1.5 0 0 0 19.5 19V8.5"/><path d="M9.5 12.5h5"/></svg><span>归档</span>
+        </a>
+        
+        <a class="nav-item" href="/categories/">
+          <svg class="ico ico-category" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h3.6l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>分类</span>
+        </a>
+        
+        <a class="nav-item" href="/tags/">
+          <svg class="ico ico-tag" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.3"/></svg><span>标签</span>
+        </a>
+        
+        <a class="nav-item" href="/about/">
+          <svg class="ico ico-user" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.6-3.6 3.6-5.7 7.2-5.7s6.6 2.1 7.2 5.7"/></svg><span>关于</span>
+        </a>
+        
+      </nav>
+
+      <div class="header-tools">
+        
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+          <svg class="ico ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        </button>
+        
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="菜单" aria-expanded="false">
+          <svg class="ico ico-list" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout has-toc">
+      <main class="main" id="main">
+        
+
+<article class="post-single">
+  <header class="post-head">
+    <h1 class="post-title">二叉树的遍历</h1>
+    <div class="post-meta">
+      <span class="meta-item"><svg class="ico ico-calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><time datetime="2018-09-23T13:50:18.000Z">2018-09-23</time></span>
+      
+      <span class="meta-item"><svg class="ico ico-folder" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h3.6l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <a href="/categories/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a>
+      </span>
+      
+      <span class="meta-item"><svg class="ico ico-clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>2 分钟</span>
+      
+      <span class="meta-item meta-updated">更新于 2022-09-25</span>
+      
+    </div>
+  </header>
+
+  <div class="post-content" id="post-content">
+    <h1 id="后序遍历"><a href="#后序遍历" class="headerlink" title="后序遍历"></a>后序遍历</h1><ul>
+<li><h2 id="后序非递归遍历"><a href="#后序非递归遍历" class="headerlink" title="后序非递归遍历"></a>后序非递归遍历</h2><code>利用栈进行非递归遍历。</code><br>算法思想：因为后序非递归遍历二叉树的顺序是先访问左子树，再访问右子树，最后访问根结点，用堆栈存储结点，必须分清返回根结点时，是从左子树返回的，还是从右子树返回的。故要使用辅助指针 r，其指向最近访问过的结点。</li>
 </ul>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">void</span> <span class="title class_">PostOrder</span>(<span class="title class_">Bitree</span> T)&#123; </span><br><span class="line">	<span class="title class_">InitStack</span>(S); </span><br><span class="line">	p=T; </span><br><span class="line">	r=NULL;		<span class="comment">//标志指针 </span></span><br><span class="line">	<span class="keyword">while</span>(p||!<span class="title function_">isEmpty</span>(S))&#123; </span><br><span class="line">		<span class="keyword">if</span>(p)&#123;	<span class="comment">//走到最左边 </span></span><br><span class="line">			<span class="title function_">push</span>(S,p);	<span class="comment">//结点入栈</span></span><br><span class="line">		&#125;<span class="keyword">else</span>&#123;</span><br><span class="line">			<span class="title class_">GetTop</span>(S,p);	<span class="comment">//取栈顶结点</span></span><br><span class="line">			<span class="keyword">if</span>(p-&gt;rchild&amp;&amp;p-&gt;rchild!=r)&#123;</span><br><span class="line">				p=p-&gt;rchild;	<span class="comment">//转向右</span></span><br><span class="line">				<span class="title function_">push</span>(S,p);</span><br><span class="line">				p=p-&gt;lchild;	<span class="comment">//再向左</span></span><br><span class="line">				</span><br><span class="line">			&#125;<span class="keyword">else</span>&#123;</span><br><span class="line">				<span class="title function_">pop</span>(S,p);</span><br><span class="line">				<span class="title function_">visit</span>(p);</span><br><span class="line">				r=p;	<span class="comment">//指向最近访问的结点</span></span><br><span class="line">				p=NULL;</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;<span class="comment">//else</span></span><br><span class="line">	&#125;<span class="comment">//while</span></span><br><span class="line">&#125; </span><br></pre></td></tr></table></figure>
 <h1 id="通过遍历求二叉树的高"><a href="#通过遍历求二叉树的高" class="headerlink" title="通过遍历求二叉树的高"></a>通过遍历求二叉树的高</h1><ul>
-<li><h2 id="（非递归）通过队列进行层次遍历求二叉树的高"><a href="#（非递归）通过队列进行层次遍历求二叉树的高" class="headerlink" title="（非递归）通过队列进行层次遍历求二叉树的高"></a>（非递归）通过队列进行层次遍历求二叉树的高</h2><figure class="highlight zephir"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//当level+1时，出队结点front结点正好是该层的最右结点， </span></span><br><span class="line"><span class="comment">//而且此时rear结点为下层的最右结点。因为front结点右孩子就是rear结点 </span></span><br><span class="line"></span><br><span class="line"><span class="keyword">int</span> Btdepth1(BiTree T)&#123;</span><br><span class="line">	<span class="keyword">int</span> level=<span class="number">0</span>,rear=<span class="number">-1</span>,front=<span class="number">-1</span>;</span><br><span class="line">	<span class="keyword">int</span> last=<span class="number">0</span>;		<span class="comment">//标志尾指针即二叉树本层的最右结点</span></span><br><span class="line">	BiTree Q[MaxSize], p;</span><br><span class="line">	Q[++rear]=T;</span><br><span class="line">	<span class="keyword">while</span>(front&lt;rear)&#123;</span><br><span class="line">			p=Q[++front];</span><br><span class="line">		<span class="keyword">if</span>(p-&gt;lchild!=<span class="keyword">NULL</span>)&#123;	<span class="comment">//若有左右子树，将左右子结点入队</span></span><br><span class="line">			Q[++rear]=p-&gt;lchild;		</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(p-&gt;rchild!=<span class="keyword">NULL</span>)&#123;</span><br><span class="line">			Q[++rear]=p-&gt;rchild;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(front==last)&#123;		<span class="comment">//出队结点正好是层次遍历该层的最右结点，则level+1</span></span><br><span class="line">			level++;</span><br><span class="line">			last=rear;		<span class="comment">//last结点重新指向下层的最右结点</span></span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</li>
-<li><h2 id="递归方法求二叉树的高"><a href="#递归方法求二叉树的高" class="headerlink" title="递归方法求二叉树的高"></a>递归方法求二叉树的高</h2><figure class="highlight zephir"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">int</span> Btdepth2(BiTree T)&#123;</span><br><span class="line">	<span class="keyword">if</span>(T==<span class="keyword">NULL</span>)</span><br><span class="line">		<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">	<span class="keyword">int</span> ldep=Btdepth2(T-&gt;lchild);</span><br><span class="line">	<span class="keyword">int</span> rdep=Btdepth2(T-&gt;rchild);</span><br><span class="line">	<span class="keyword">if</span>(ldep&gt;rdep)</span><br><span class="line">		<span class="keyword">return</span> ldep+<span class="number">1</span>;</span><br><span class="line">	<span class="keyword">else</span></span><br><span class="line">		<span class="keyword">return</span> rdep+<span class="number">1</span>;</span><br><span class="line">	</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
-</li>
+<li><h2 id="（非递归）通过队列进行层次遍历求二叉树的高"><a href="#（非递归）通过队列进行层次遍历求二叉树的高" class="headerlink" title="（非递归）通过队列进行层次遍历求二叉树的高"></a>（非递归）通过队列进行层次遍历求二叉树的高</h2></li>
 </ul>
-<h1 id="判断是否是小根堆"><a href="#判断是否是小根堆" class="headerlink" title="判断是否是小根堆"></a>判断是否是小根堆</h1><figure class="highlight lua"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">//将顺序表L[<span class="number">1.</span>..n]看成一个完全二叉树，扫描所有分支结点，当遇到孩子结点的关键字小于根节点关键字返回<span class="literal">false</span>,扫描完则返回<span class="literal">true</span>.</span><br><span class="line">bool IsMinHeap(ElemType A[], int <span class="built_in">len</span>)&#123;</span><br><span class="line">	//判断是否有单分支结点</span><br><span class="line">	<span class="keyword">if</span>(<span class="built_in">len</span>%<span class="number">2</span>==<span class="number">0</span>)&#123;</span><br><span class="line">		//小根堆特点：双亲结点小于子结点，子结点顺序随意，此处<span class="built_in">len</span>/<span class="number">2</span>为双亲结点，<span class="built_in">len</span>结点为子结点</span><br><span class="line">		<span class="keyword">if</span>(A[<span class="built_in">len</span>/<span class="number">2</span>]&gt;A[<span class="built_in">len</span>])&#123;</span><br><span class="line">			<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			<span class="keyword">for</span>(i=<span class="built_in">len</span>/<span class="number">2</span><span class="number">-1</span>;i&gt;<span class="number">0</span>;i<span class="comment">--)</span></span><br><span class="line">				<span class="keyword">if</span>(A[i]&gt;A[i*<span class="number">2</span>]||A[i]&gt;A[i*<span class="number">2</span>+<span class="number">1</span>])</span><br><span class="line">					<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">else</span>&#123;</span><br><span class="line">		<span class="keyword">for</span>(i=<span class="built_in">len</span>/<span class="number">2</span>;i&gt;<span class="number">0</span>;i<span class="comment">--)</span></span><br><span class="line">			<span class="keyword">if</span>(A[i]&gt;A[i*<span class="number">2</span>]||A[i]&gt;A[i*<span class="number">2</span>+<span class="number">1</span>])</span><br><span class="line">				<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">	&#125;</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div><div class="tags"><a href="/tags/二叉树"><i class="fa fa-tag">二叉树</i></a></div><div class="post-nav"><a class="pre" href="/2018/09/25/二叉树的建立/">二叉树的建立</a><a class="next" href="/2018/09/22/栈与队列/">栈与队列</a></div></div></div></div><div class="pure-u-1-4 hidden_mid_and_down"><div id="sidebar"><div class="widget"><form class="search-form" action="//www.google.com/search" method="get" accept-charset="utf-8" target="_blank"><input type="text" name="q" maxlength="20" placeholder="Search"><input type="hidden" name="sitesearch" value="https://cloudqht.github.io"></form></div><div class="widget"><div class="author-info"><a class="info-avatar" href="/about/" title="关于"><img src="/img/avatar.png"></a><p>一个无聊的人在一个无聊的时候搞的一个无聊的博客.</p><a class="info-icon" href="https://github.com/cloudqht" title="Github" target="_blank" style="margin-inline:5px"> <i class="fa fa-github-square" style="margin-inline:5px"></i></a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-folder-o"> 分类</i></div><ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/Linux/">Linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/SpringBoot/">SpringBoot</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/ai/">ai</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/coding/">coding</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/git/">git</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/linux/">linux</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/刷题/">刷题</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/小说/">小说</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/数据库/">数据库</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/数据结构/">数据结构</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/日常/">日常</a></li><li class="category-list-item"><a class="category-list-link" href="/categories/机试/">机试</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-star-o"> 标签</i></div><div class="tagcloud"><a href="/tags/SpringBoot/" style="font-size: 15px;">SpringBoot</a> <a href="/tags/图/" style="font-size: 15px;">图</a> <a href="/tags/git常用命令/" style="font-size: 15px;">git常用命令</a> <a href="/tags/ai/" style="font-size: 15px;">ai</a> <a href="/tags/Linux/" style="font-size: 15px;">Linux</a> <a href="/tags/coding/" style="font-size: 15px;">coding</a> <a href="/tags/vscode写博客/" style="font-size: 15px;">vscode写博客</a> <a href="/tags/二叉树/" style="font-size: 15px;">二叉树</a> <a href="/tags/小说/" style="font-size: 15px;">小说</a> <a href="/tags/栈与队列/" style="font-size: 15px;">栈与队列</a> <a href="/tags/字符串/" style="font-size: 15px;">字符串</a> <a href="/tags/数据结构/" style="font-size: 15px;">数据结构</a></div></div><div class="widget"><div class="widget-title"><i class="fa fa-file-o"> 最近文章</i></div><ul class="post-list"><li class="post-list-item"><a class="post-list-link" href="/2026/12/06/音乐测试/">音乐测试</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/05/hexo-writer发布/">hexo writer发布</a></li><li class="post-list-item"><a class="post-list-link" href="/2026/12/05/vscode-hexo/">vscode-hexo</a></li><li class="post-list-item"><a class="post-list-link" href="/2023/04/20/@Lazy注解-解决循环依赖/">@Lazy注解-解决循环依赖</a></li><li class="post-list-item"><a class="post-list-link" href="/2023/02/22/AOP后获取代理bean的原始对象/">AOP后获取代理bean的原始对象</a></li><li class="post-list-item"><a class="post-list-link" href="/2023/01/17/maven-scope-大坑/">maven <scope>大坑</scope></a></li><li class="post-list-item"><a class="post-list-link" href="/2023/01/09/EnableConfigurationProperties注解作用/">@EnableConfigurationProperties注解作用</a></li><li class="post-list-item"><a class="post-list-link" href="/2022/11/13/jgit-remote-pull-时错误/">jgit remote pull 时错误</a></li><li class="post-list-item"><a class="post-list-link" href="/2022/10/29/日照涛生-龙舞刀妖/">日照涛掩 龙舞刀妖</a></li><li class="post-list-item"><a class="post-list-link" href="/2022/09/25/天公九-涛生-作者：掩袖工谗/">天公九-涛生 作者：掩袖工谗</a></li></ul></div><div class="widget"><div class="widget-title"><i class="fa fa-external-link"> 友情链接</i></div><ul></ul><a href="http://www.example1.com/" title="site-name1" target="_blank">site-name1</a><ul></ul><a href="http://www.example2.com/" title="site-name2" target="_blank">site-name2</a><ul></ul><a href="http://www.example3.com/" title="site-name3" target="_blank">site-name3</a></div></div></div><div class="pure-u-1 pure-u-md-3-4"><div id="footer">Copyright © 2026 <a href="/." rel="nofollow">九华龙吟阁.</a> Powered by<a rel="nofollow" target="_blank" href="https://hexo.io"> Hexo.</a><a rel="nofollow" target="_blank" href="https://github.com/tufu9441/maupassant-hexo"> Theme</a> by<a rel="nofollow" target="_blank" href="https://github.com/pagecho"> Cho.</a></div></div></div><a class="show" id="rocket" href="#top"></a><script type="text/javascript" src="/js/totop.js?v=1.0.0" async></script><script type="text/javascript" src="//lib.baomitu.com/fancybox/latest/jquery.fancybox.min.js"></script><script type="text/javascript" src="/js/fancybox.js?v=1.0.0"></script><link rel="stylesheet" type="text/css" href="//lib.baomitu.com/fancybox/latest/jquery.fancybox.min.css"><script type="text/javascript" src="/js/copycode.js?v=1.0.0" successtext="复制成功!"></script><link rel="stylesheet" type="text/css" href="/css/copycode.css?v=1.0.0"><script type="text/javascript" src="/js/codeblock-resizer.js?v=1.0.0"></script><script type="text/javascript" src="/js/smartresize.js?v=1.0.0"></script></div></body></html>
+<figure class="highlight xl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//当level+1时，出队结点front结点正好是该层的最右结点， </span></span><br><span class="line"><span class="comment">//而且此时rear结点为下层的最右结点。因为front结点右孩子就是rear结点 </span></span><br><span class="line"></span><br><span class="line">int Btdepth1(BiTree T)&#123;</span><br><span class="line">	int level=<span class="number">0</span>,rear=-<span class="number">1</span>,front=-<span class="number">1</span>;</span><br><span class="line">	int last=<span class="number">0</span>;		<span class="comment">//标志尾指针即二叉树本层的最右结点</span></span><br><span class="line">	BiTree Q[MaxSize], p;</span><br><span class="line">	Q[++rear]=T;</span><br><span class="line">	<span class="keyword">while</span>(front&lt;rear)&#123;</span><br><span class="line">			p=Q[++front];</span><br><span class="line">		<span class="function"><span class="title">if</span>(p-&gt;</span>lchild!=NULL)&#123;	<span class="comment">//若有左右子树，将左右子结点入队</span></span><br><span class="line">			Q[++<span class="function"><span class="title">rear</span>]=p-&gt;</span>lchild;		</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="function"><span class="title">if</span>(p-&gt;</span>rchild!=NULL)&#123;</span><br><span class="line">			Q[++<span class="function"><span class="title">rear</span>]=p-&gt;</span>rchild;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">if</span>(front==last)&#123;		<span class="comment">//出队结点正好是层次遍历该层的最右结点，则level+1</span></span><br><span class="line">			level++;</span><br><span class="line">			last=rear;		<span class="comment">//last结点重新指向下层的最右结点</span></span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<ul>
+<li><h2 id="递归方法求二叉树的高"><a href="#递归方法求二叉树的高" class="headerlink" title="递归方法求二叉树的高"></a>递归方法求二叉树的高</h2></li>
+</ul>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">int</span> <span class="title class_">Btdepth2</span>(<span class="title class_">BiTree</span> T)&#123;</span><br><span class="line">	<span class="keyword">if</span>(T==NULL)</span><br><span class="line">		<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">	<span class="built_in">int</span> ldep=<span class="title class_">Btdepth2</span>(T-&gt;lchild);</span><br><span class="line">	<span class="built_in">int</span> rdep=<span class="title class_">Btdepth2</span>(T-&gt;rchild);</span><br><span class="line">	<span class="keyword">if</span>(ldep&gt;rdep)</span><br><span class="line">		<span class="keyword">return</span> ldep+<span class="number">1</span>;</span><br><span class="line">	<span class="keyword">else</span></span><br><span class="line">		<span class="keyword">return</span> rdep+<span class="number">1</span>;</span><br><span class="line">	</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h1 id="判断是否是小根堆"><a href="#判断是否是小根堆" class="headerlink" title="判断是否是小根堆"></a>判断是否是小根堆</h1><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//将顺序表L[1...n]看成一个完全二叉树，扫描所有分支结点，当遇到孩子结点的关键字小于根节点关键字返回false,扫描完则返回true.</span></span><br><span class="line"><span class="type">bool</span> IsMinHeap(ElemType A[], <span class="type">int</span> <span class="built_in">len</span>)&#123;</span><br><span class="line">	<span class="comment">//判断是否有单分支结点</span></span><br><span class="line">	<span class="keyword">if</span>(<span class="built_in">len</span>%<span class="number">2</span>==<span class="number">0</span>)&#123;</span><br><span class="line">		<span class="comment">//小根堆特点：双亲结点小于子结点，子结点顺序随意，此处len/2为双亲结点，len结点为子结点</span></span><br><span class="line">		<span class="keyword">if</span>(A[<span class="built_in">len</span>/<span class="number">2</span>]&gt;A[<span class="built_in">len</span>])&#123;</span><br><span class="line">			<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span>&#123;</span><br><span class="line">			<span class="keyword">for</span>(i=<span class="built_in">len</span>/<span class="number">2</span><span class="number">-1</span>;i&gt;<span class="number">0</span>;i--)</span><br><span class="line">				<span class="keyword">if</span>(A[i]&gt;A[i*<span class="number">2</span>]||A[i]&gt;A[i*<span class="number">2</span>+<span class="number">1</span>])</span><br><span class="line">					<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">else</span>&#123;</span><br><span class="line">		<span class="keyword">for</span>(i=<span class="built_in">len</span>/<span class="number">2</span>;i&gt;<span class="number">0</span>;i--)</span><br><span class="line">			<span class="keyword">if</span>(A[i]&gt;A[i*<span class="number">2</span>]||A[i]&gt;A[i*<span class="number">2</span>+<span class="number">1</span>])</span><br><span class="line">				<span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">	&#125;</span><br><span class="line">		<span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+  </div>
+
+  
+  <div class="post-tags post-tags-bottom">
+    
+    <a class="tag-chip" href="/tags/%E4%BA%8C%E5%8F%89%E6%A0%91/">#二叉树</a>
+    
+  </div>
+  
+
+  
+  <div class="post-copyright">
+    <p><strong>作者</strong>：cloudqht</p>
+    <p><strong>链接</strong>：<a href="https://cloudqht.github.io/2018/09/23/%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/">https://cloudqht.github.io/2018/09/23/%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E9%81%8D%E5%8E%86/</a></p>
+    <p><strong>版权</strong>：本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+  </div>
+  
+
+  
+  <nav class="post-nav">
+    
+    <a class="post-nav-item prev" href="/2018/09/25/%E4%BA%8C%E5%8F%89%E6%A0%91%E7%9A%84%E5%BB%BA%E7%AB%8B/">
+      <span class="post-nav-label"><svg class="ico ico-arrowLeft" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg> 上一篇</span>
+      <span class="post-nav-title">二叉树的建立</span>
+    </a>
+    
+    
+    <a class="post-nav-item next" href="/2018/09/22/%E6%A0%88%E4%B8%8E%E9%98%9F%E5%88%97/">
+      <span class="post-nav-label">下一篇 <svg class="ico ico-arrowRight" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <span class="post-nav-title">栈与队列</span>
+    </a>
+    
+  </nav>
+  
+</article>
+
+
+<script>
+  window.__NEED_MATH__ = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\\(|\\\[)/.test(document.getElementById('post-content').textContent || '');
+  if (window.__NEED_MATH__) {
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';
+    s.defer = true;
+    s.onload = function () {
+      var a = document.createElement('script');
+      a.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js';
+      a.onload = function () {
+        renderMathInElement(document.getElementById('post-content'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      };
+      document.head.appendChild(a);
+    };
+    document.head.appendChild(s);
+  }
+</script>
+
+
+      </main>
+
+      
+    </div>
+
+    <footer class="site-footer">
+  <p class="footer-line">
+    <span>© 2018–2026</span>
+    <span class="dot">·</span>
+    <span>cloudqht</span>
+    
+    <span class="dot">·</span>
+    <span>由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+    
+  </p>
+  
+</footer>
+
+  </div>
+
+  
+  <aside class="toc-panel" id="toc-panel" aria-label="文章目录">
+    <div class="toc-title"><svg class="ico ico-list" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> 目录</div>
+    <nav class="toc" id="toc"></nav>
+  </aside>
+  
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg class="ico ico-arrowUp" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">
+      <svg class="ico ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img alt="">
+  </div>
+
+  
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg class="ico ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" id="search-input" placeholder="搜索文章标题、标签、正文…" autocomplete="off" spellcheck="false">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">输入关键词开始搜索，支持标题 / 分类 / 标签 / 正文。</p>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    window.__THEME__ = {
+      root: '/',
+      search: true,
+      searchLimit: 20,
+      tocDepth: 3,
+      copyCode: true,
+      lightbox: true
+    };
+  </script>
+  <script src="/js/theme.js?v=1.0.0" defer></script>
+</body>
+</html>
