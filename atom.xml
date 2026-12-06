@@ -6,7 +6,7 @@
   <link href="/atom.xml" rel="self"/>
   
   <link href="https://cloudqht.github.io/"/>
-  <updated>2026-12-05T15:32:18.835Z</updated>
+  <updated>2026-12-06T02:46:15.433Z</updated>
   <id>https://cloudqht.github.io/</id>
   
   <author>
@@ -21,16 +21,16 @@
     <link href="https://cloudqht.github.io/2026/12/05/hexo-writer%E5%8F%91%E5%B8%83/"/>
     <id>https://cloudqht.github.io/2026/12/05/hexo-writer发布/</id>
     <published>2026-12-05T15:22:57.000Z</published>
-    <updated>2026-12-05T15:32:18.835Z</updated>
+    <updated>2026-12-06T02:46:15.433Z</updated>
     
-    <content type="html"><![CDATA[<p>谷歌反重力每周的额度真少啊直接给蹬完了，配上<strong>hy4</strong>写的hexo桌面版，<strong>ai真无敌了</strong></p><p><img src="/images/posts/2026-12/bd63ef3d-d743-46bd-82d2-12eca35090d6.png" alt="奥日小兔子"></p>]]></content>
+    <content type="html"><![CDATA[<p>谷歌反重力每周的额度真少啊直接给蹬完了，配上<strong>hy4</strong>写的hexo桌面版，<strong>ai真无敌了</strong></p><p><img src="/images/posts/2026-12/6762aa31-1f9f-48a6-933d-9095b3570dde.png" alt="图片标题"></p>]]></content>
     
     <summary type="html">
     
       
       
         &lt;p&gt;谷歌反重力每周的额度真少啊直接给蹬完了，配上&lt;strong&gt;hy4&lt;/strong&gt;写的hexo桌面版，&lt;strong&gt;ai真无敌了&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&quot;/images/posts/2026-12/bd63ef3d-d743-46bd-82d
+&lt;p&gt;&lt;img src=&quot;/images/posts/2026-12/6762aa31-1f9f-48a6-933
       
     
     </summary>
@@ -47,15 +47,16 @@
     <link href="https://cloudqht.github.io/2026/12/05/vscode-hexo/"/>
     <id>https://cloudqht.github.io/2026/12/05/vscode-hexo/</id>
     <published>2026-12-05T01:26:15.000Z</published>
-    <updated>2026-12-05T11:00:06.188Z</updated>
+    <updated>2026-12-06T02:44:21.048Z</updated>
     
-    <content type="html"><![CDATA[<p>轻度ai用户vscode蹬一蹬免费的copilot和哈吉米的免费反重力得了<br>烂workbuddy还分国内外版我真是<img src="\images\vscode-hexo\2026-12-05T185517.png" alt="2026-12-05T185517"></p>]]></content>
+    <content type="html"><![CDATA[<p>轻度ai用户vscode蹬一蹬免费的copilot和哈吉米的免费反重力得了<br>烂workbuddy还分国内外版我真是</p>]]></content>
     
     <summary type="html">
     
       
       
-        &lt;p&gt;轻度ai用户vscode蹬一蹬免费的copilot和哈吉米的免费反重力得了&lt;br&gt;烂workbuddy还分国内外版我真是&lt;img src=&quot;\images\vscode-hexo\2026-12-05T185517.png&quot; alt=&quot;2026-12-05T185517&quot;&gt;
+        &lt;p&gt;轻度ai用户vscode蹬一蹬免费的copilot和哈吉米的免费反重力得了&lt;br&gt;烂workbuddy还分国内外版我真是&lt;/p&gt;
+
       
     
     </summary>
@@ -470,28 +471,6 @@
   </entry>
   
   <entry>
-    <title>码云更新后需要手动更新page服务</title>
-    <link href="https://cloudqht.github.io/2019/09/25/%E7%A0%81%E4%BA%91%E6%9B%B4%E6%96%B0%E5%90%8E%E9%9C%80%E8%A6%81%E6%89%8B%E5%8A%A8%E6%9B%B4%E6%96%B0page%E6%9C%8D%E5%8A%A1/"/>
-    <id>https://cloudqht.github.io/2019/09/25/码云更新后需要手动更新page服务/</id>
-    <published>2019-09-25T13:54:01.000Z</published>
-    <updated>2022-09-25T03:26:32.460Z</updated>
-    
-    <content type="html"><![CDATA[<h1 id="真他娘的憨中之憨"><a href="#真他娘的憨中之憨" class="headerlink" title="真他娘的憨中之憨"></a>真他娘的憨中之憨</h1><hr><figure class="highlight erlang-repl"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">重新投入github的怀抱!</span><br></pre></td></tr></table></figure>]]></content>
-    
-    <summary type="html">
-    
-      
-      
-        &lt;h1 id=&quot;真他娘的憨中之憨&quot;&gt;&lt;a href=&quot;#真他娘的憨中之憨&quot; class=&quot;headerlink&quot; title=&quot;真他娘的憨中之憨&quot;&gt;&lt;/a&gt;真他娘的憨中之憨&lt;/h1&gt;&lt;hr&gt;
-&lt;figure class=&quot;highlight erlang-repl&quot;&gt;&lt;table
-      
-    
-    </summary>
-    
-    
-  </entry>
-  
-  <entry>
     <title>BCNF</title>
     <link href="https://cloudqht.github.io/2019/03/21/BCNF/"/>
     <id>https://cloudqht.github.io/2019/03/21/BCNF/</id>
@@ -514,6 +493,31 @@
     
       <category term="数据库" scheme="https://cloudqht.github.io/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
     
+    
+  </entry>
+  
+  <entry>
+    <title>模板之拓扑排序&amp;优先队列</title>
+    <link href="https://cloudqht.github.io/2019/03/12/%E6%A8%A1%E6%9D%BF%E9%A2%98%E4%B9%8B%E6%8B%93%E6%89%91%E6%8E%92%E5%BA%8F-%E4%BC%98%E5%85%88%E9%98%9F%E5%88%97/"/>
+    <id>https://cloudqht.github.io/2019/03/12/模板题之拓扑排序-优先队列/</id>
+    <published>2019-03-12T03:49:18.000Z</published>
+    <updated>2022-09-25T03:26:32.460Z</updated>
+    
+    <content type="html"><![CDATA[<p>代码模板<br><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="meta-keyword">include</span><span class="meta-string">&lt;iostream&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">include</span><span class="meta-string">&lt;vector&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">include</span><span class="meta-string">&lt;cstdio&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">include</span><span class="meta-string">&lt;queue&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="meta-keyword">define</span> maxv 1010</span></span><br><span class="line"><span class="keyword">using</span> <span class="keyword">namespace</span> <span class="built_in">std</span>;</span><br><span class="line"><span class="built_in">vector</span>&lt;<span class="keyword">int</span>&gt; G[maxv];</span><br><span class="line"><span class="built_in">vector</span>&lt;<span class="keyword">int</span>&gt; res;</span><br><span class="line"><span class="keyword">int</span> n,m,inDegree[maxv],num=<span class="number">0</span>;</span><br><span class="line"><span class="function"><span class="keyword">bool</span> <span class="title">ts</span><span class="params">()</span></span>&#123;</span><br><span class="line">num=<span class="number">0</span>;</span><br><span class="line">priority_queue&lt;<span class="keyword">int</span>, <span class="built_in">vector</span>&lt;<span class="keyword">int</span>&gt;,greater&lt;<span class="keyword">int</span>&gt;&gt; q;</span><br><span class="line"><span class="keyword">for</span>(<span class="keyword">int</span> i=<span class="number">0</span>;i&lt;n;i++)&#123;</span><br><span class="line"><span class="keyword">if</span>(inDegree[i]==<span class="number">0</span>)&#123;</span><br><span class="line">q.push(i);</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">while</span>(!q.empty())&#123;</span><br><span class="line"><span class="keyword">int</span> u = q.top();</span><br><span class="line">res.push_back(u);</span><br><span class="line">q.pop();</span><br><span class="line"><span class="keyword">for</span>(<span class="keyword">int</span> i=<span class="number">0</span>;i&lt;G[u].size();i++)&#123;</span><br><span class="line"><span class="keyword">int</span> v=G[u][i];</span><br><span class="line">inDegree[v]--;</span><br><span class="line"><span class="keyword">if</span>(inDegree[v]==<span class="number">0</span>)&#123;</span><br><span class="line">q.push(v);</span><br><span class="line">&#125;</span><br><span class="line">&#125;</span><br><span class="line"><span class="comment">//G[u].clear();</span></span><br><span class="line">num++;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span>(num==n) <span class="keyword">return</span> <span class="literal">true</span>;</span><br><span class="line"><span class="keyword">else</span> <span class="keyword">return</span> <span class="literal">false</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="keyword">int</span> <span class="title">main</span><span class="params">()</span></span>&#123;</span><br><span class="line"><span class="keyword">for</span>(<span class="keyword">int</span> i=<span class="number">0</span>;i&lt;maxv;i++)&#123;</span><br><span class="line">inDegree[i]=<span class="number">0</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="built_in">cin</span>&gt;&gt;n&gt;&gt;m;</span><br><span class="line"><span class="keyword">for</span>(<span class="keyword">int</span> i=<span class="number">0</span>;i&lt;m;i++)&#123;</span><br><span class="line"><span class="keyword">int</span> a,b;</span><br><span class="line"><span class="built_in">scanf</span>(<span class="string">"%d%d"</span>,&amp;a,&amp;b);</span><br><span class="line">G[a].push_back(b);</span><br><span class="line">inDegree[b]++;</span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">if</span>(ts())&#123;</span><br><span class="line"><span class="built_in">cout</span>&lt;&lt;<span class="string">"YES"</span>&lt;&lt;<span class="built_in">endl</span>;</span><br><span class="line"><span class="keyword">int</span> i;</span><br><span class="line"><span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;res.size()<span class="number">-1</span>;i++)&#123;</span><br><span class="line"><span class="built_in">cout</span>&lt;&lt;res[i]&lt;&lt;<span class="string">" "</span>;</span><br><span class="line">&#125;</span><br><span class="line"><span class="built_in">cout</span>&lt;&lt;res[i];</span><br><span class="line">&#125;<span class="keyword">else</span>&#123;</span><br><span class="line"><span class="built_in">cout</span>&lt;&lt;<span class="string">"NO"</span>&lt;&lt;<span class="built_in">endl</span>;</span><br><span class="line"><span class="built_in">cout</span>&lt;&lt;n-num;</span><br><span class="line">&#125; </span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>]]></content>
+    
+    <summary type="html">
+    
+      
+      
+        &lt;p&gt;代码模板&lt;br&gt;&lt;figure class=&quot;highlight cpp&quot;&gt;&lt;table&gt;&lt;tr&gt;&lt;td class=&quot;gutter&quot;&gt;&lt;pre&gt;&lt;span class=&quot;line&quot;&gt;1&lt;/span&gt;&lt;br&gt;&lt;span class=&quot;line&quot;&gt;2&lt;/span&gt;&lt;br&gt;&lt;s
+      
+    
+    </summary>
+    
+      <category term="刷题" scheme="https://cloudqht.github.io/categories/%E5%88%B7%E9%A2%98/"/>
+    
+    
+      <category term="数据结构" scheme="https://cloudqht.github.io/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/"/>
     
   </entry>
   
