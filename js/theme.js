@@ -176,7 +176,6 @@
 
       // 避免重复包裹（theme.js 可能被重复执行，例如 pjax / 手动重载）
       if (block.parentNode && block.parentNode.classList && block.parentNode.classList.contains('code-wrap')) return;
-      if ($('.copy-btn', block.parentNode)) return;
 
       var wrap = doc.createElement('div');
       wrap.className = 'code-wrap';
