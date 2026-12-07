@@ -43,9 +43,10 @@
   function buildShell() {
     reader.innerHTML =
       '<div class="nv-toolbar">' +
-        '<button class="nv-btn nv-catalog-btn" data-act="catalog" title="目录">目录</button>' +
+        '<button class="nv-btn nv-catalog-btn" data-act="catalog" title="目录"><span class="nv-menu-icon">☰</span>目录</button>' +
         '<div class="nv-chapter-label">第一章</div>' +
         '<div class="nv-toolbar-right">' +
+          '<span class="nv-font-label">字号</span>' +
           '<div class="nv-font-group">' +
             '<button class="nv-btn nv-font-minus" data-act="font-minus" title="缩小字号">A−</button>' +
             '<button class="nv-btn nv-font-plus" data-act="font-plus" title="放大字号">A＋</button>' +
@@ -60,8 +61,8 @@
         '<div class="nv-content" id="nv-content"></div>' +
       '</div>' +
       '<div class="nv-nav">' +
-        '<button class="nv-nav-btn" data-act="prev">← 上一章</button>' +
-        '<button class="nv-nav-btn" data-act="next">下一章 →</button>' +
+        '<button class="nv-nav-btn nv-prev" data-act="prev"><span class="nv-nav-hint">← 上一章</span><span class="nv-nav-title"></span></button>' +
+        '<button class="nv-nav-btn nv-next" data-act="next"><span class="nv-nav-hint">下一章 →</span><span class="nv-nav-title"></span></button>' +
       '</div>';
   }
 
@@ -108,11 +109,19 @@
     var fill = document.querySelector('.nv-progress-fill');
     if (fill) fill.style.width = (((state.index + 1) / chapters.length) * 100).toFixed(2) + '%';
 
-    // 按钮状态
+    // 按钮状态 + 相邻章节标题
     var prev = document.querySelector('[data-act="prev"]');
     var next = document.querySelector('[data-act="next"]');
-    if (prev) prev.disabled = state.index <= 0;
-    if (next) next.disabled = state.index >= chapters.length - 1;
+    if (prev) {
+      prev.disabled = state.index <= 0;
+      var pt = prev.querySelector('.nv-nav-title');
+      if (pt) pt.textContent = state.index > 0 ? chapters[state.index - 1].title : '已是第一章';
+    }
+    if (next) {
+      next.disabled = state.index >= chapters.length - 1;
+      var nt = next.querySelector('.nv-nav-title');
+      if (nt) nt.textContent = state.index < chapters.length - 1 ? chapters[state.index + 1].title : '已是最后一章';
+    }
 
     renderCatalog();
     save(LS.progress, state.index);

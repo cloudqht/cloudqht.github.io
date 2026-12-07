@@ -1550,3 +1550,51 @@ html[data-theme='dark'] {
   .nv-chapter-title { font-size: 19px; margin-bottom: 20px; }
   .nv-nav-btn { font-size: 13px; }
 }
+
+/* ---------- 小说阅读器视觉优化 ---------- */
+.novel-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--text-mute);
+  margin-bottom: 16px;
+}
+.novel-back:hover { color: var(--accent); }
+
+/* 工具栏更精致 */
+.nv-toolbar { padding: 11px 14px; gap: 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 10px; margin: 16px 0 0; }
+.nv-menu-icon { display: inline-block; margin-right: 5px; font-size: 14px; line-height: 1; transform: translateY(-1px); }
+.nv-font-label { font-size: 11.5px; color: var(--text-faint); }
+.nv-btn { border-radius: 6px; padding: 5px 11px; }
+.nv-font-group { padding: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 7px; gap: 2px; }
+.nv-font-group .nv-btn { border: none; background: transparent; padding: 3px 9px; }
+.nv-font-group .nv-btn:hover { background: var(--accent-soft); }
+.nv-progress { margin-top: 14px; margin-bottom: 34px; }
+
+/* 正文排版：更舒适的行距与字间距 */
+.nv-chapter-text { letter-spacing: .02em; }
+.nv-chapter-text p { text-indent: 2em; margin-bottom: 1.1em; }
+.nv-chapter-title { position: relative; padding-bottom: 16px; margin-bottom: 30px; }
+.nv-chapter-title::after {
+  content: '';
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: 42px; height: 2px;
+  background: var(--accent);
+  transform: translateX(-50%);
+  border-radius: 2px;
+  opacity: .7;
+}
+
+/* 底部导航：显示相邻章节标题 */
+.nv-nav { gap: 16px; margin-top: 48px; }
+.nv-nav-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 13px 16px; text-align: left; }
+.nv-nav-btn.nv-next { align-items: flex-end; text-align: right; }
+.nv-nav-hint { font-size: 11.5px; color: var(--text-mute); }
+.nv-nav-title { font-size: 14px; color: var(--text-strong); font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-nav-btn:hover:not(:disabled) .nv-nav-hint { color: var(--accent); }
+
+/* 目录项优化 */
+.nv-catalog-item { padding: 11px 20px; }
+.nv-catalog-item.active { border-left-width: 3px; }
