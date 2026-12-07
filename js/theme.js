@@ -431,7 +431,153 @@
   }
 
   /* ------------------------------------------------------------------
-     8. 外链新窗口打开
+     8. 音乐播放器增强（卡片式）
+     同时兼容两种来源：
+       a) 桌面软件插入的 <figure class="hw-audio"><audio …><figcaption>名</figcaption>
+       b) 手写文章里裸的 <figure class="hw-audio"><audio …>
+     已发布的老文章无需改动正文，加载本脚本即自动变好看。
+     ------------------------------------------------------------------ */
+  var SVG_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" fill="currentColor" stroke="none"/></svg>';
+  var SVG_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" fill="currentColor" stroke="none"/></svg>';
+  var SVG_MUSIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M10 18V6l11-2v12"/></svg>';
+  var SVG_VOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  var SVG_MUTE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4Z"/><path d="m16 9 5 6m0-6-5 6"/></svg>';
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function enhanceAudio(audio) {
+    // audio 可能被 Markdown 包在 <p> 里，用 closest 向上找 figure
+    var figure = audio.closest ? audio.closest('figure.hw-audio') : null;
+    if (!figure) return;
+    if (figure.classList.contains('is-enhanced')) return;
+
+    // 歌名：优先 figcaption；描述：figure 内其他段落文字（老文章可能两者都有）
+    var cap = $('figcaption', figure);
+    var title = cap ? (cap.textContent || '').trim() : '';
+
+    var sub = '';
+    var hideNodes = [];
+    // 收集 figure 内的文字段落（排除含 audio / figcaption 的），作为副标题并从原位置隐藏
+    $$('p, div', figure).forEach(function (p) {
+      if (p.querySelector('audio, figcaption')) return;
+      var t = (p.textContent || '').trim();
+      if (t) { sub = sub ? (sub + ' ' + t) : t; hideNodes.push(p); }
+    });
+    // 直接文本节点
+    Array.prototype.forEach.call(figure.childNodes, function (n) {
+      if (n.nodeType === 3 && n.textContent.trim()) { sub = sub ? (sub + ' ' + n.textContent.trim()) : n.textContent.trim(); hideNodes.push(n); }
+    });
+
+    if (!title) {
+      title = sub || '';
+      sub = '';
+    }
+    if (!title) {
+      var src = audio.getAttribute('src') || '';
+      title = decodeURIComponent(src.split('/').pop() || '音乐').replace(/\.[a-z0-9]+$/i, '');
+    }
+    if (cap) cap.style.display = 'none';
+    // 原文字已并入卡片，隐藏避免重复显示
+    hideNodes.forEach(function (n) { n.style.display = 'none'; });
+
+    var card = doc.createElement('div');
+    card.className = 'audio-card';
+    card.innerHTML =
+      '<div class="audio-art">' + SVG_MUSIC + '</div>' +
+      '<div class="audio-body">' +
+        '<div class="audio-title"></div>' +
+        '<div class="audio-sub"></div>' +
+        '<div class="audio-controls">' +
+          '<button class="audio-play" type="button" aria-label="播放">' + SVG_PLAY + '</button>' +
+          '<div class="audio-progress" role="slider" aria-label="播放进度" tabindex="0">' +
+            '<div class="audio-progress-track"><div class="audio-progress-fill"></div></div>' +
+          '</div>' +
+          '<span class="audio-time">0:00 / 0:00</span>' +
+          '<button class="audio-vol" type="button" aria-label="静音切换">' + SVG_VOL + '</button>' +
+        '</div>' +
+      '</div>';
+
+    $('.audio-title', card).textContent = title;
+    var defaultSub = sub ? (sub + ' · 点击播放') : '音乐 · 点击播放';
+    $('.audio-sub', card).textContent = defaultSub;
+    figure.insertBefore(card, figure.firstChild);
+    figure.classList.add('is-enhanced');
+
+    var playBtn = $('.audio-play', card);
+    var volBtn = $('.audio-vol', card);
+    var bar = $('.audio-progress', card);
+    var fill = $('.audio-progress-fill', card);
+    var timeEl = $('.audio-time', card);
+
+    function syncPlay() {
+      var playing = !audio.paused && !audio.ended;
+      card.classList.toggle('is-playing', playing);
+      playBtn.innerHTML = playing ? SVG_PAUSE : SVG_PLAY;
+      playBtn.setAttribute('aria-label', playing ? '暂停' : '播放');
+      $('.audio-sub', card).textContent = playing ? ('正在播放 · ' + title) : defaultSub;
+    }
+    function syncTime() {
+      var d = audio.duration;
+      fill.style.width = (isFinite(d) && d > 0 ? (audio.currentTime / d) * 100 : 0) + '%';
+      timeEl.textContent = fmtTime(audio.currentTime) + ' / ' + (isFinite(d) ? fmtTime(d) : '0:00');
+    }
+    function syncVol() {
+      var muted = audio.muted || audio.volume === 0;
+      volBtn.innerHTML = muted ? SVG_MUTE : SVG_VOL;
+      volBtn.setAttribute('aria-label', muted ? '取消静音' : '静音');
+    }
+
+    playBtn.addEventListener('click', function () {
+      if (audio.paused || audio.ended) {
+        var p = audio.play();
+        if (p && typeof p.catch === 'function') p.catch(function () {});
+      } else {
+        audio.pause();
+      }
+    });
+    volBtn.addEventListener('click', function () {
+      audio.muted = !audio.muted;
+      syncVol();
+    });
+
+    function seekFromEvent(e) {
+      if (!isFinite(audio.duration) || audio.duration <= 0) return;
+      var rect = bar.getBoundingClientRect();
+      var x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      var ratio = Math.max(0, Math.min(1, x / rect.width));
+      audio.currentTime = ratio * audio.duration;
+      syncTime();
+    }
+    bar.addEventListener('click', seekFromEvent);
+    bar.addEventListener('keydown', function (e) {
+      if (!isFinite(audio.duration)) return;
+      if (e.key === 'ArrowRight') { audio.currentTime = Math.min(audio.duration, audio.currentTime + 5); syncTime(); }
+      if (e.key === 'ArrowLeft') { audio.currentTime = Math.max(0, audio.currentTime - 5); syncTime(); }
+    });
+
+    audio.addEventListener('play', syncPlay);
+    audio.addEventListener('pause', syncPlay);
+    audio.addEventListener('ended', syncPlay);
+    audio.addEventListener('timeupdate', syncTime);
+    audio.addEventListener('loadedmetadata', syncTime);
+    audio.addEventListener('volumechange', syncVol);
+
+    syncPlay();
+    syncTime();
+    syncVol();
+  }
+
+  function initAudioPlayer() {
+    $$('figure.hw-audio audio, .hw-audio audio, .post-content audio').forEach(enhanceAudio);
+  }
+
+  /* ------------------------------------------------------------------
+     9. 外链新窗口打开
      ------------------------------------------------------------------ */
   function initExternalLinks() {
     var host = window.location.host;
@@ -454,6 +600,7 @@
     initCopyCode();
     initLightbox();
     initSearch();
+    initAudioPlayer();
     initExternalLinks();
   }
 
