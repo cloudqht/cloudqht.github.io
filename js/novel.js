@@ -39,6 +39,12 @@
     });
   }
 
+  // 顶部/底部各有上一章、下一章，需要一次取多个节点
+  function $$(sel, root) {
+    var nodes = (root || document).querySelectorAll(sel);
+    return Array.prototype.slice.call(nodes);
+  }
+
   /* ------------------------- 渲染骨架 ------------------------- */
   function buildShell() {
     reader.innerHTML =
