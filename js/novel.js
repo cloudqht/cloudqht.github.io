@@ -55,6 +55,10 @@
         '</div>' +
       '</div>' +
       '<div class="nv-progress"><div class="nv-progress-fill"></div></div>' +
+      '<div class="nv-nav nv-nav-top">' +
+        '<button class="nv-nav-btn nv-prev" data-act="prev"><span class="nv-nav-hint">← 上一章</span><span class="nv-nav-title"></span></button>' +
+        '<button class="nv-nav-btn nv-next" data-act="next"><span class="nv-nav-hint">下一章 →</span><span class="nv-nav-title"></span></button>' +
+      '</div>' +
       '<div class="nv-body-wrap">' +
         '<aside class="nv-catalog" id="nv-catalog"><div class="nv-catalog-head">目录 <button class="nv-catalog-close" data-act="catalog-close">✕</button></div><div class="nv-catalog-list"></div></aside>' +
         '<div class="nv-catalog-mask" data-act="catalog-close"></div>' +
@@ -109,19 +113,17 @@
     var fill = document.querySelector('.nv-progress-fill');
     if (fill) fill.style.width = (((state.index + 1) / chapters.length) * 100).toFixed(2) + '%';
 
-    // 按钮状态 + 相邻章节标题
-    var prev = document.querySelector('[data-act="prev"]');
-    var next = document.querySelector('[data-act="next"]');
-    if (prev) {
+    // 按钮状态 + 相邻章节标题（顶部与底部两处同步）
+    $$('[data-act="prev"]').forEach(function (prev) {
       prev.disabled = state.index <= 0;
       var pt = prev.querySelector('.nv-nav-title');
       if (pt) pt.textContent = state.index > 0 ? chapters[state.index - 1].title : '已是第一章';
-    }
-    if (next) {
+    });
+    $$('[data-act="next"]').forEach(function (next) {
       next.disabled = state.index >= chapters.length - 1;
       var nt = next.querySelector('.nv-nav-title');
       if (nt) nt.textContent = state.index < chapters.length - 1 ? chapters[state.index + 1].title : '已是最后一章';
-    }
+    });
 
     renderCatalog();
     save(LS.progress, state.index);

@@ -72,6 +72,13 @@ html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
+  /* 防止目录抽屉 / 长标题 / 代码块在手机上造成横向滚动（左滑出现空白页） */
+  overflow-x: hidden;
+}
+
+body {
+  /* clip 不会破坏 position:sticky（hidden 在部分浏览器会），双保险 */
+  overflow-x: clip;
 }
 
 body {
@@ -1509,12 +1516,13 @@ html[data-theme='dark'] {
   border-right: 1px solid var(--line);
   z-index: 130;
   transform: translateX(-105%);
-  transition: transform .25s ease;
+  visibility: hidden;
+  transition: transform .25s ease, visibility .25s ease;
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-lg);
 }
-.nv-catalog.open { transform: translateX(0); }
+.nv-catalog.open { transform: translateX(0); visibility: visible; }
 .nv-catalog-head {
   display: flex;
   align-items: center;
@@ -1599,3 +1607,13 @@ html[data-theme='dark'] {
 /* 目录项优化 */
 .nv-catalog-item { padding: 11px 20px; }
 .nv-catalog-item.active { border-left-width: 3px; }
+
+/* 顶部章节切换（与底部呼应，紧凑一些） */
+.nv-nav-top { margin-top: 0; margin-bottom: 30px; padding-top: 0; padding-bottom: 18px; border-top: none; border-bottom: 1px solid var(--line); }
+.nv-nav-top .nv-nav-btn { padding: 9px 13px; }
+.nv-nav-top .nv-nav-title { font-size: 13px; }
+@media (max-width: 640px) {
+  .nv-nav-top { margin-bottom: 22px; }
+  .nv-nav-top .nv-nav-btn { padding: 8px 10px; }
+  .nv-nav-top .nv-nav-title { font-size: 12px; }
+}
