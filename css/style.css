@@ -1507,7 +1507,7 @@ html[data-theme='dark'] {
   width: min(320px, 84vw);
   background: var(--bg);
   border-right: 1px solid var(--line);
-  z-index: 60;
+  z-index: 130;
   transform: translateX(-105%);
   transition: transform .25s ease;
   display: flex;
@@ -1539,7 +1539,8 @@ html[data-theme='dark'] {
 .nv-catalog-item:hover { background: var(--bg-soft); color: var(--text); }
 .nv-catalog-item.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
 .nv-cat-num { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); flex: none; min-width: 26px; }
-.nv-catalog-mask { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 55; opacity: 0; visibility: hidden; transition: opacity .25s ease; }
+/* 遮罩要盖住顶部导航（header z-index:60）和阅读进度条（100），否则导航仍明亮 */
+.nv-catalog-mask { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 120; opacity: 0; visibility: hidden; transition: opacity .25s ease; }
 .nv-catalog-mask.open { opacity: 1; visibility: visible; }
 
 @media (max-width: 640px) {
