@@ -155,6 +155,27 @@
   /* ------------------------------------------------------------------
      5. 代码块复制
      ------------------------------------------------------------------ */
+  var CODE_LANG_MAP = {
+    js: 'JavaScript', javascript: 'JavaScript', jsx: 'JSX',
+    ts: 'TypeScript', typescript: 'TypeScript', tsx: 'TSX',
+    cpp: 'C++', c: 'C', cs: 'C#', 'c++': 'C++',
+    java: 'Java', py: 'Python', python: 'Python',
+    bash: 'Bash', sh: 'Shell', shell: 'Shell', zsh: 'Zsh', powershell: 'PowerShell',
+    html: 'HTML', xml: 'XML', css: 'CSS', scss: 'SCSS', less: 'LESS',
+    json: 'JSON', yaml: 'YAML', yml: 'YAML', toml: 'TOML',
+    sql: 'SQL', go: 'Go', rust: 'Rust', php: 'PHP', ruby: 'Ruby',
+    swift: 'Swift', kotlin: 'Kotlin', scala: 'Scala', md: 'Markdown', markdown: 'Markdown',
+    dockerfile: 'Dockerfile', diff: 'Diff', ini: 'INI', plain: 'Text', text: 'Text'
+  };
+
+  function codeLangLabel(block) {
+    var cls = String(block.className || '').replace(/\bhighlight\b/g, '').trim();
+    var code = $('code', block);
+    if (!cls && code) cls = String(code.className || '').replace(/\bhljs\b/g, '').trim();
+    var token = (cls.split(/\s+/)[0] || '').toLowerCase();
+    return CODE_LANG_MAP[token] || (token ? token.toUpperCase() : 'Code');
+  }
+
   function initCopyCode() {
     if (!CFG.copyCode) return;
     var content = $('#post-content');
@@ -164,23 +185,50 @@
     // 不能直接用 'figure.highlight, pre'，否则 figure 内部的行号 pre 和代码 pre
     // 会被各处理一次，导致一个代码块出现 3 个复制按钮。
     var blocks = $$('figure.highlight, pre', content).filter(function (el) {
-      // figure.highlight 保留；pre 只有在 figure.highlight 内部时才排除
       if (el.tagName === 'FIGURE') return true;
       return !(el.parentNode && el.parentNode.closest && el.parentNode.closest('figure.highlight'));
     });
 
     blocks.forEach(function (block) {
-      // figure.highlight 里取 .code pre；普通 pre 直接用
       var target = block.tagName === 'PRE' ? block : $('td.code pre', block) || $('pre', block);
       if (!target) return;
-
       // 避免重复包裹（theme.js 可能被重复执行，例如 pjax / 手动重载）
-      if (block.parentNode && block.parentNode.classList && block.parentNode.classList.contains('code-wrap')) return;
+      if (block.parentNode && block.parentNode.classList && block.parentNode.classList.contains('code-body')) return;
 
       var wrap = doc.createElement('div');
       wrap.className = 'code-wrap';
       block.parentNode.insertBefore(wrap, block);
-      wrap.appendChild(block);
+
+      var head = doc.createElement('div');
+      head.className = 'code-head';
+      var lang = doc.createElement('span');
+      lang.className = 'code-lang';
+      lang.textContent = codeLangLabel(block);
+      head.appendChild(lang);
+
+      var actions = doc.createElement('div');
+      actions.className = 'code-actions';
+      head.appendChild(actions);
+
+      var body = doc.createElement('div');
+      body.className = 'code-body';
+      wrap.appendChild(head);
+      wrap.appendChild(body);
+      body.appendChild(block);
+
+      // 长代码块默认折叠，避免一篇文章被大段代码拉得过长
+      if (target.scrollHeight > 440) {
+        wrap.classList.add('is-collapsible');
+        var toggle = doc.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'code-toggle';
+        toggle.textContent = '展开';
+        toggle.addEventListener('click', function () {
+          var expanded = wrap.classList.toggle('expanded');
+          toggle.textContent = expanded ? '收起' : '展开';
+        });
+        actions.appendChild(toggle);
+      }
 
       var btn = doc.createElement('button');
       btn.type = 'button';
@@ -188,7 +236,13 @@
       btn.textContent = '复制';
 
       btn.addEventListener('click', function () {
-        var text = target.innerText.replace(/\n$/, '');
+        // 克隆一份把 <br> 换成换行；textContent 本身不会把 <br> 变成 \n
+        var clone = target.cloneNode(true);
+        var brs = clone.querySelectorAll('br');
+        for (var i = 0; i < brs.length; i++) {
+          brs[i].parentNode.replaceChild(clone.ownerDocument.createTextNode('\n'), brs[i]);
+        }
+        var text = clone.textContent.replace(/\n$/, '');
         var done = function () {
           btn.textContent = '已复制';
           btn.classList.add('is-done');
@@ -215,7 +269,7 @@
         }
       });
 
-      wrap.appendChild(btn);
+      actions.appendChild(btn);
     });
   }
 

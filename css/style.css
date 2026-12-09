@@ -27,6 +27,12 @@
   --font-sans: "PingFang SC", "Helvetica Neue", "Segoe UI", "Microsoft YaHei", sans-serif;
   --font-serif: "Noto Serif SC", "Songti SC", "Times New Roman", Cambria, Georgia, serif;
   --font-mono: Menlo, Consolas, "SF Mono", monospace;
+  --code-inline-bg: rgba(1, 87, 159, .07);
+  --code-inline-fg: #c7254e;
+  --code-bg: #f7f9fb;
+  --code-head-bg: #eff2f6;
+  --code-gutter-bg: #f1f4f7;
+  --code-gutter-fg: #98a2ae;
 }
 
 html[data-theme="dark"] {
@@ -44,6 +50,12 @@ html[data-theme="dark"] {
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+  --code-inline-bg: rgba(108, 178, 240, .12);
+  --code-inline-fg: #f08aa2;
+  --code-bg: #15181d;
+  --code-head-bg: #1d2128;
+  --code-gutter-bg: #191d23;
+  --code-gutter-fg: #6b7280;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -62,6 +74,26 @@ html[data-theme="dark"] {
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
+    --code-inline-bg: rgba(108, 178, 240, .12);
+    --code-inline-fg: #f08aa2;
+    --code-bg: #15181d;
+    --code-head-bg: #1d2128;
+    --code-gutter-bg: #191d23;
+    --code-gutter-fg: #6b7280;
+    --hl-keyword: #c678dd;
+    --hl-string: #98c379;
+    --hl-number: #d19a66;
+    --hl-comment: #7f848e;
+    --hl-title: #61afef;
+    --hl-builtin: #e5c07b;
+    --hl-type: #e5c07b;
+    --hl-literal: #56b6c2;
+    --hl-attr: #d19a66;
+    --hl-meta: #7f848e;
+    --hl-variable: #e06c75;
+    --hl-symbol: #61afef;
+    --hl-addition-bg: rgba(152, 195, 121, .12);
+    --hl-deletion-bg: rgba(224, 108, 117, .12);
   }
 }
 
@@ -443,25 +475,21 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   font-family: var(--font-mono);
   font-size: .88em;
   padding: .15em .4em;
-  background: var(--bg-soft);
+  background: var(--code-inline-bg);
   border: 1px solid var(--line);
   border-radius: 4px;
-  color: #c7254e;
+  color: var(--code-inline-fg);
   word-break: break-word;
-}
-html[data-theme="dark"] .post-content code { color: #f08aa2; }
-@media (prefers-color-scheme: dark) {
-  html[data-theme="auto"] .post-content code { color: #f08aa2; }
 }
 
 .post-content pre {
-  margin: 1.5em 0;
-  padding: 16px 18px;
+  margin: 1.6em 0;
+  padding: 14px 16px;
   overflow-x: auto;
-  background: var(--bg-soft);
+  background: var(--code-bg);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  line-height: 1.62;
+  border-radius: 10px;
+  line-height: 1.65;
   -webkit-overflow-scrolling: touch;
 }
 .post-content pre code {
@@ -469,37 +497,111 @@ html[data-theme="dark"] .post-content code { color: #f08aa2; }
   background: none;
   border: 0;
   color: inherit;
-  font-size: 13.2px;
+  font-size: 12.8px;
 }
 
-/* highlight.js 输出结构 */
-.post-content figure.highlight {
-  margin: 1.5em 0;
-  background: var(--bg-soft);
+/* ---------------------------------------------------------------------------
+   代码块（highlight.js / prismjs 通用）
+   Hexo 输出：<figure class="highlight"><table><td class="gutter">…<td class="code">…
+   行号列和代码列必须使用完全相同的 font-family / font-size / line-height，
+   并且 .line 不能是 display:block —— 生成结构里每行后面已有 <br>，
+   再设 block 会让每个行号占两行，越往下越对不齐。
+   --------------------------------------------------------------------------- */
+.code-wrap {
+  position: relative;
+  margin: 1.6em 0;
+  background: var(--code-bg);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 10px;
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.code-body { position: relative; }
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px 7px 14px;
+  background: var(--code-head-bg);
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+.code-lang {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.code-actions { display: flex; align-items: center; gap: 6px; }
+
+/* 长代码块折叠 */
+.code-wrap.is-collapsible .code-body { max-height: 440px; overflow: hidden; }
+.code-wrap.is-collapsible.expanded .code-body { max-height: none; }
+.code-wrap.is-collapsible:not(.expanded) .code-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64px;
+  background: linear-gradient(to bottom, transparent, var(--code-bg));
+  pointer-events: none;
+}
+
+.post-content figure.highlight {
+  margin: 1.6em 0;
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.code-wrap figure.highlight,
+.code-wrap .code-body > pre {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 .post-content figure.highlight table { width: 100%; border-collapse: collapse; }
 .post-content figure.highlight td { padding: 0; border: 0; vertical-align: top; }
+
 .post-content figure.highlight .gutter {
   width: 1%;
-  padding: 14px 10px 14px 14px;
+  padding: 12px 10px 12px 14px;
   text-align: right;
+  white-space: nowrap;
   user-select: none;
-  color: var(--text-faint);
+  background: var(--code-gutter-bg);
   border-right: 1px solid var(--line);
+  color: var(--code-gutter-fg);
 }
-.post-content figure.highlight .gutter pre { margin: 0; padding: 0; background: none; border: 0; }
-.post-content figure.highlight .code { padding: 14px 16px; overflow-x: auto; }
-.post-content figure.highlight .code pre { margin: 0; padding: 0; background: none; border: 0; }
-.post-content figure.highlight .line {
-  display: block;
+.post-content figure.highlight .gutter pre {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.post-content figure.highlight .code { padding: 12px 16px; overflow-x: auto; }
+.post-content figure.highlight .code pre,
+.post-content figure.highlight .gutter pre,
+.post-content figure.highlight .line,
+.code-wrap .code-body > pre,
+.code-wrap .code-body > pre code,
+.post-content figure.highlight .code code {
   font-family: var(--font-mono);
-  font-size: 13.2px;
-  line-height: 1.62;
-  min-height: 1.62em;
+  font-size: 12.8px;
+  line-height: 1.65;
+  font-variant-ligatures: contextual;
 }
+.post-content figure.highlight .code pre,
+.post-content figure.highlight .gutter pre,
+.code-wrap .code-body > pre { margin: 0; padding: 0; background: none; border: 0; }
+.code-wrap .code-body > pre { padding: 12px 16px; overflow-x: auto; }
+/* gutter 的 <br> 已经负责换行，.line 必须保持 inline */
+.post-content figure.highlight .gutter .line { display: inline; min-height: 0; }
 .post-content figure.highlight figcaption {
   padding: 8px 14px;
   font-size: 12px;
@@ -620,26 +722,26 @@ html[data-theme='dark'] {
 .post-content figure.highlight .hljs-strong,
 .post-content figure.highlight .strong { font-weight: 700; }
 
-/* 代码块复制按钮 */
-.code-wrap { position: relative; }
+/* 代码块顶部操作按钮：常驻显示，不再靠 hover 才出现 */
+.code-toggle,
 .copy-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 9px;
-  font-size: 11.5px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 9px;
   color: var(--text-mute);
-  background: var(--bg);
+  background: transparent;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  opacity: 0;
-  transition: opacity .18s ease, color .18s ease;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color .18s ease, border-color .18s ease, background .18s ease;
 }
-.code-wrap:hover .copy-btn { opacity: 1; }
-.copy-btn:hover { color: var(--accent); border-color: var(--line-strong); }
+.code-toggle:hover,
+.copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--line-strong);
+  background: var(--bg-soft);
+}
 .copy-btn.is-done { color: #2e9e5b; border-color: #2e9e5b; }
 
 /* 表格 */
