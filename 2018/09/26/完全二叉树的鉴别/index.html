@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.7.0">
+<link rel="stylesheet" href="/css/style.css?v=2.8.0">
 
 
 <style>
@@ -130,27 +130,7 @@
   </header>
 
   <div class="post-content" id="post-content">
-    <h2 id="利用完全二叉树的性质鉴别"><a href="#利用完全二叉树的性质鉴别" class="headerlink" title="利用完全二叉树的性质鉴别"></a>利用完全二叉树的性质鉴别</h2><h3 id="完全二叉树的1-n结点与满二叉树相同"><a href="#完全二叉树的1-n结点与满二叉树相同" class="headerlink" title="完全二叉树的1-n结点与满二叉树相同"></a><code>完全二叉树的1-n结点与满二叉树相同</code></h3><pre class="line-numbers language-none"><code class="language-none">bool isComplete(BiTree T)&#123;
-	if(!T)
-	return 1;	&#x2F;&#x2F;空二叉树为完全二叉树
-	InitQueue Q;
-	BiTree p;
-	EnQueue(Q,T);
-	while(!IsEmpty(Q))&#123;
-		DeQueue(Q,p);
-		if(p)&#123;
-			EnQueue(Q,p-&gt;lchild);
-			EnQueue(Q,p-&gt;rchild);
-		&#125;else&#123;
-			while(!IsEmpty(Q))&#123;
-				DeQueue(Q,p);
-				if(p)
-					return 1;
-			&#125;
-		&#125;
-	&#125;
-	return 0;
-&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+    <h2 id="利用完全二叉树的性质鉴别"><a href="#利用完全二叉树的性质鉴别" class="headerlink" title="利用完全二叉树的性质鉴别"></a>利用完全二叉树的性质鉴别</h2><h3 id="完全二叉树的1-n结点与满二叉树相同"><a href="#完全二叉树的1-n结点与满二叉树相同" class="headerlink" title="完全二叉树的1-n结点与满二叉树相同"></a><code>完全二叉树的1-n结点与满二叉树相同</code></h3><figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs dns">bool isComplete<span class="hljs-punctuation">(</span>BiTree T<span class="hljs-punctuation">)</span>&#123;<br>	if<span class="hljs-punctuation">(</span>!T<span class="hljs-punctuation">)</span><br>	return <span class="hljs-number">1</span><span class="hljs-comment">;	//空二叉树为完全二叉树</span><br>	InitQueue Q<span class="hljs-comment">;</span><br>	BiTree p<span class="hljs-comment">;</span><br>	EnQueue<span class="hljs-punctuation">(</span>Q,T<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	while<span class="hljs-punctuation">(</span>!IsEmpty<span class="hljs-punctuation">(</span>Q<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>&#123;<br>		DeQueue<span class="hljs-punctuation">(</span>Q,p<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>		if<span class="hljs-punctuation">(</span>p<span class="hljs-punctuation">)</span>&#123;<br>			EnQueue<span class="hljs-punctuation">(</span>Q,p-&gt;lchild<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>			EnQueue<span class="hljs-punctuation">(</span>Q,p-&gt;rchild<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>		&#125;else&#123;<br>			while<span class="hljs-punctuation">(</span>!IsEmpty<span class="hljs-punctuation">(</span>Q<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>&#123;<br>				DeQueue<span class="hljs-punctuation">(</span>Q,p<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>				if<span class="hljs-punctuation">(</span>p<span class="hljs-punctuation">)</span><br>					return <span class="hljs-number">1</span><span class="hljs-comment">;</span><br>			&#125;<br>		&#125;<br>	&#125;<br>	return <span class="hljs-number">0</span><span class="hljs-comment">;</span><br>&#125;<br></code></pre></td></tr></table></figure>
 
   </div>
 
@@ -282,7 +262,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.7.0" defer></script>
+  <script src="/js/theme.js?v=2.8.0" defer></script>
   
 </body>
 </html>

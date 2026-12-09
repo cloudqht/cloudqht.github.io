@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.7.0">
+<link rel="stylesheet" href="/css/style.css?v=2.8.0">
 
 
 <style>
@@ -131,41 +131,19 @@
 
   <div class="post-content" id="post-content">
     <p>环境：virtualbox+ubuntu-18.04.3<br>安装redis:<br>下载：<code>wget http://download.redis.io/releases/redis-4.0.14.tar.gz</code><br>解压：<code>tar -xzf redis-4.0.14.tar.gz</code><br>创建软连接：<code>ln -s redis-4.0.14 redis</code><br>进入redis目录并编译与安装：  </p>
-<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> redis  
-<span class="token function">sudo</span> <span class="token function">make</span>  
-<span class="token function">sudo</span> <span class="token function">make</span> <span class="token function">install</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">cd</span> redis  <br><span class="hljs-built_in">sudo</span> make  <br><span class="hljs-built_in">sudo</span> make install<br></code></pre></td></tr></table></figure>
 <p>若在编译时报错提示无make命令，则需安装make：<br><code>sudo apt-get install make</code>  </p>
 <p>若出现以下错误：  </p>
-<pre class="line-numbers language-none"><code class="language-none">cd src &amp;&amp; make all
-make[1]: Entering directory &#39;&#x2F;home&#x2F;ubuntu&#x2F;redis-4.0.11&#x2F;src&#39;
-    CC adlist.o
-&#x2F;bin&#x2F;sh: 1: cc: not found
-Makefile:228: recipe for target &#39;adlist.o&#39; failed
-make[1]: *** [adlist.o] Error 127
-make[1]: Leaving directory &#39;&#x2F;home&#x2F;ubuntu&#x2F;redis-4.0.11&#x2F;src&#39;
-Makefile:6: recipe for target &#39;all&#39; failed
-make: *** [all] Error 2<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight vim"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs vim"><span class="hljs-keyword">cd</span> src &amp;&amp; <span class="hljs-keyword">make</span> <span class="hljs-keyword">all</span><br><span class="hljs-keyword">make</span>[<span class="hljs-number">1</span>]: Entering directory <span class="hljs-string">&#x27;/home/ubuntu/redis-4.0.11/src&#x27;</span><br>    CC adlist.<span class="hljs-keyword">o</span><br>/bin/<span class="hljs-keyword">sh</span>: <span class="hljs-number">1</span>: <span class="hljs-keyword">cc</span>: not found<br>Makefile:<span class="hljs-number">228</span>: recipe <span class="hljs-keyword">for</span> target <span class="hljs-string">&#x27;adlist.o&#x27;</span> failed<br><span class="hljs-keyword">make</span>[<span class="hljs-number">1</span>]: *** [adlist.<span class="hljs-keyword">o</span>] Error <span class="hljs-number">127</span><br><span class="hljs-keyword">make</span>[<span class="hljs-number">1</span>]: Leaving directory <span class="hljs-string">&#x27;/home/ubuntu/redis-4.0.11/src&#x27;</span><br>Makefile:<span class="hljs-number">6</span>: recipe <span class="hljs-keyword">for</span> target <span class="hljs-string">&#x27;all&#x27;</span> failed<br><span class="hljs-keyword">make</span>: *** [<span class="hljs-keyword">all</span>] Error <span class="hljs-number">2</span><br></code></pre></td></tr></table></figure>
 <p>则需安装gcc:<br><code>sudo apt-get install gcc</code>  </p>
 <p>若出现以下错误:  </p>
-<pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp">cd src <span class="token operator">&amp;&amp;</span> make all
-make<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token operator">:</span> Entering directory <span class="token char">'/home/ubuntu/redis-4.0.11/src'</span>
-    CC adlist<span class="token punctuation">.</span>o
-In file included from adlist<span class="token punctuation">.</span>c<span class="token operator">:</span><span class="token number">34</span><span class="token operator">:</span><span class="token number">0</span><span class="token operator">:</span>
-zmalloc<span class="token punctuation">.</span>h<span class="token operator">:</span><span class="token number">50</span><span class="token operator">:</span><span class="token number">10</span><span class="token operator">:</span> fatal error<span class="token operator">:</span> jemalloc<span class="token operator">/</span>jemalloc<span class="token punctuation">.</span>h<span class="token operator">:</span> No such file <span class="token operator">or</span> directory
- <span class="token macro property"><span class="token directive-hash">#</span><span class="token directive keyword">include</span> <span class="token string">&lt;jemalloc/jemalloc.h></span></span>
-          <span class="token operator">^</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span><span class="token operator">~</span>
-compilation terminated<span class="token punctuation">.</span>
-Makefile<span class="token operator">:</span><span class="token number">228</span><span class="token operator">:</span> recipe <span class="token keyword">for</span> target <span class="token char">'adlist.o'</span> failed<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs cpp">cd src &amp;&amp; make all<br>make[<span class="hljs-number">1</span>]: Entering directory <span class="hljs-string">&#x27;/home/ubuntu/redis-4.0.11/src&#x27;</span><br>    CC adlist.o<br>In file included from adlist.c:<span class="hljs-number">34</span>:<span class="hljs-number">0</span>:<br>zmalloc.h:<span class="hljs-number">50</span>:<span class="hljs-number">10</span>: fatal error: jemalloc/jemalloc.h: No such file <span class="hljs-keyword">or</span> directory<br> <span class="hljs-meta">#<span class="hljs-keyword">include</span> <span class="hljs-string">&lt;jemalloc/jemalloc.h&gt;</span></span><br>          ^~~~~~~~~~~~~~~~~~~~~<br>compilation terminated.<br>Makefile:<span class="hljs-number">228</span>: recipe <span class="hljs-keyword">for</span> target <span class="hljs-string">&#x27;adlist.o&#x27;</span> failed<br></code></pre></td></tr></table></figure>
 <p>解决方法:<br>用<code>make MALLOC=libc</code>来替代<code>make</code>命令  </p>
 <p>若出现以下错误：  </p>
-<pre class="line-numbers language-none"><code class="language-none">You need tcl 8.5 or newer in order to run the Redis test
-make: *** [test] Error 1<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs routeros">You need tcl 8.5 <span class="hljs-keyword">or</span> newer <span class="hljs-keyword">in</span> order <span class="hljs-keyword">to</span> <span class="hljs-built_in">run</span> the Redis test<br>make: *** [test] <span class="hljs-built_in">Error</span> 1<br></code></pre></td></tr></table></figure>
 
 <p>则需安装tcl:  </p>
-<pre class="line-numbers language-none"><code class="language-none">wget http:&#x2F;&#x2F;downloads.sourceforge.net&#x2F;tcl&#x2F;tcl8.6.1-src.tar.gz  
-sudo tar xzvf tcl8.6.1-src.tar.gz  -C &#x2F;usr&#x2F;local&#x2F;  
-cd  &#x2F;usr&#x2F;local&#x2F;tcl8.6.1&#x2F;unix&#x2F;  
-sudo .&#x2F;configure <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs bash">wget http://downloads.sourceforge.net/tcl/tcl8.6.1-src.tar.gz  <br><span class="hljs-built_in">sudo</span> tar xzvf tcl8.6.1-src.tar.gz  -C /usr/local/  <br><span class="hljs-built_in">cd</span>  /usr/local/tcl8.6.1/unix/  <br><span class="hljs-built_in">sudo</span> ./configure <br></code></pre></td></tr></table></figure>
   </div>
 
   
@@ -290,7 +268,7 @@ sudo .&#x2F;configure <span aria-hidden="true" class="line-numbers-rows"><span><
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.7.0" defer></script>
+  <script src="/js/theme.js?v=2.8.0" defer></script>
   
 </body>
 </html>

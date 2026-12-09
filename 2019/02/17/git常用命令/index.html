@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.7.0">
+<link rel="stylesheet" href="/css/style.css?v=2.8.0">
 
 
 <style>
@@ -130,32 +130,7 @@
   </header>
 
   <div class="post-content" id="post-content">
-    <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> init //初始化本地git环境
-<span class="token function">git</span> clone XXX//克隆一份代码到本地仓库
-<span class="token function">git</span> pull //把远程库的代码更新到工作台
-<span class="token function">git</span> pull <span class="token parameter variable">--rebase</span> origin master //强制把远程库的代码跟新到当前分支上面
-<span class="token function">git</span> fetch //把远程库的代码更新到本地库
-<span class="token function">git</span> <span class="token function">add</span> <span class="token builtin class-name">.</span> //把本地的修改加到stage中
-<span class="token function">git</span> commit <span class="token parameter variable">-m</span> <span class="token string">'comments here'</span> //把stage中的修改提交到本地库
-<span class="token function">git</span> push //把本地库的修改提交到远程库中
-<span class="token function">git</span> branch -r/-a //查看远程分支/全部分支
-<span class="token function">git</span> checkout master/branch //切换到某个分支
-<span class="token function">git</span> checkout <span class="token parameter variable">-b</span> <span class="token builtin class-name">test</span> //新建test分支
-<span class="token function">git</span> checkout <span class="token parameter variable">-d</span> <span class="token builtin class-name">test</span> //删除test分支
-<span class="token function">git</span> merge master //假设当前在test分支上面，把master分支上的修改同步到test分支上
-<span class="token function">git</span> merge tool //调用merge工具
-<span class="token function">git</span> stash //把未完成的修改缓存到栈容器中
-<span class="token function">git</span> stash list //查看所有的缓存
-<span class="token function">git</span> stash pop //恢复本地分支到缓存状态
-<span class="token function">git</span> blame someFile //查看某个文件的每一行的修改记录（）谁在什么时候修改的）
-<span class="token function">git</span> status //查看当前分支有哪些修改
-<span class="token function">git</span> log //查看当前分支上面的日志信息
-<span class="token function">git</span> <span class="token function">diff</span> //查看当前没有add的内容
-<span class="token function">git</span> <span class="token function">diff</span> <span class="token parameter variable">--cache</span> //查看已经add但是没有commit的内容
-<span class="token function">git</span> <span class="token function">diff</span> HEAD //上面两个内容的合并
-<span class="token function">git</span> reset <span class="token parameter variable">--hard</span> HEAD //撤销本地修改
-<span class="token builtin class-name">echo</span> <span class="token environment constant">$HOME</span> //查看git config的<span class="token environment constant">HOME</span>路径
-<span class="token builtin class-name">export</span> <span class="token environment constant">$HOME</span><span class="token operator">=</span>/c/gitconfig //配置git config的<span class="token environment constant">HOME</span>路径<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+    <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs bash">git init //初始化本地git环境<br>git <span class="hljs-built_in">clone</span> XXX//克隆一份代码到本地仓库<br>git pull //把远程库的代码更新到工作台<br>git pull --rebase origin master //强制把远程库的代码跟新到当前分支上面<br>git fetch //把远程库的代码更新到本地库<br>git add . //把本地的修改加到stage中<br>git commit -m <span class="hljs-string">&#x27;comments here&#x27;</span> //把stage中的修改提交到本地库<br>git push //把本地库的修改提交到远程库中<br>git branch -r/-a //查看远程分支/全部分支<br>git checkout master/branch //切换到某个分支<br>git checkout -b <span class="hljs-built_in">test</span> //新建<span class="hljs-built_in">test</span>分支<br>git checkout -d <span class="hljs-built_in">test</span> //删除<span class="hljs-built_in">test</span>分支<br>git merge master //假设当前在<span class="hljs-built_in">test</span>分支上面，把master分支上的修改同步到<span class="hljs-built_in">test</span>分支上<br>git merge tool //调用merge工具<br>git stash //把未完成的修改缓存到栈容器中<br>git stash list //查看所有的缓存<br>git stash pop //恢复本地分支到缓存状态<br>git blame someFile //查看某个文件的每一行的修改记录（）谁在什么时候修改的）<br>git status //查看当前分支有哪些修改<br>git <span class="hljs-built_in">log</span> //查看当前分支上面的日志信息<br>git diff //查看当前没有add的内容<br>git diff --cache //查看已经add但是没有commit的内容<br>git diff HEAD //上面两个内容的合并<br>git reset --hard HEAD //撤销本地修改<br><span class="hljs-built_in">echo</span> <span class="hljs-variable">$HOME</span> //查看git config的HOME路径<br><span class="hljs-built_in">export</span> <span class="hljs-variable">$HOME</span>=/c/gitconfig //配置git config的HOME路径<br></code></pre></td></tr></table></figure>
   </div>
 
   
@@ -286,7 +261,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.7.0" defer></script>
+  <script src="/js/theme.js?v=2.8.0" defer></script>
   
 </body>
 </html>

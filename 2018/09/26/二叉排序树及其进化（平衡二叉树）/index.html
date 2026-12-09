@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.7.0">
+<link rel="stylesheet" href="/css/style.css?v=2.8.0">
 
 
 <style>
@@ -134,65 +134,19 @@
 <ul>
 <li><h2 id="二叉排序树的插入"><a href="#二叉排序树的插入" class="headerlink" title="二叉排序树的插入"></a>二叉排序树的插入</h2></li>
 </ul>
-<h3 id="二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。"><a href="#二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。" class="headerlink" title="二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。"></a><code>二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。</code></h3><pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token keyword">int</span> <span class="token function">BST_Insert</span><span class="token punctuation">(</span>BiTree <span class="token operator">&amp;</span>T<span class="token punctuation">,</span> KeyType k<span class="token punctuation">)</span><span class="token punctuation">&#123;</span>
-	<span class="token keyword">if</span><span class="token punctuation">(</span>T<span class="token operator">==</span><span class="token constant">NULL</span><span class="token punctuation">)</span><span class="token punctuation">&#123;</span>
-		T<span class="token operator">=</span><span class="token punctuation">(</span>BiTree<span class="token punctuation">)</span><span class="token function">malloc</span><span class="token punctuation">(</span><span class="token keyword">sizeof</span><span class="token punctuation">(</span>BSTNode<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-		T<span class="token operator">-></span>key<span class="token operator">=</span>k<span class="token punctuation">;</span>
-		T<span class="token operator">-></span>lchild<span class="token operator">=</span><span class="token constant">NULL</span><span class="token punctuation">;</span>
-		T<span class="token operator">-></span>rchild<span class="token operator">=</span><span class="token constant">NULL</span><span class="token punctuation">;</span>
-		<span class="token keyword">return</span> <span class="token number">1</span><span class="token punctuation">;</span>
-	<span class="token punctuation">&#125;</span>
-	<span class="token keyword">else</span> <span class="token keyword">if</span><span class="token punctuation">(</span>k<span class="token operator">==</span>T<span class="token operator">-></span>key<span class="token punctuation">)</span>
-			<span class="token keyword">return</span> <span class="token number">0</span><span class="token punctuation">;</span>
-	<span class="token keyword">else</span> <span class="token keyword">if</span><span class="token punctuation">(</span>k<span class="token operator">&lt;</span>T<span class="token operator">-></span>key<span class="token punctuation">)</span>
-			<span class="token keyword">return</span> <span class="token function">BST_Insert</span><span class="token punctuation">(</span>T<span class="token operator">-></span>lchild<span class="token punctuation">,</span> k<span class="token punctuation">)</span><span class="token punctuation">;</span>
-	<span class="token keyword">else</span> 
-			<span class="token keyword">return</span> <span class="token function">BST_Insert</span><span class="token punctuation">(</span>T<span class="token operator">-></span>rchild<span class="token punctuation">,</span> k<span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。"><a href="#二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。" class="headerlink" title="二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。"></a><code>二叉排序树作为一种动态集合，其特点是树的结构通常不是一次生成的，而是在查找过程中当树中不存在关键字等于给定值的结点时再进行插入。插入的新结点一定是某个叶结点。</code></h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">BST_Insert</span><span class="hljs-params">(BiTree &amp;T, KeyType k)</span></span>&#123;<br>	<span class="hljs-keyword">if</span>(T==<span class="hljs-literal">NULL</span>)&#123;<br>		T=(BiTree)<span class="hljs-built_in">malloc</span>(<span class="hljs-keyword">sizeof</span>(BSTNode));<br>		T-&gt;key=k;<br>		T-&gt;lchild=<span class="hljs-literal">NULL</span>;<br>		T-&gt;rchild=<span class="hljs-literal">NULL</span>;<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;<br>	&#125;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(k==T-&gt;key)<br>			<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span>(k&lt;T-&gt;key)<br>			<span class="hljs-keyword">return</span> <span class="hljs-built_in">BST_Insert</span>(T-&gt;lchild, k);<br>	<span class="hljs-keyword">else</span> <br>			<span class="hljs-keyword">return</span> <span class="hljs-built_in">BST_Insert</span>(T-&gt;rchild, k);<br>&#125;<br></code></pre></td></tr></table></figure>
 <ul>
 <li><h2 id="二叉排序树的建立"><a href="#二叉排序树的建立" class="headerlink" title="二叉排序树的建立"></a>二叉排序树的建立</h2></li>
 </ul>
-<pre class="line-numbers language-none"><code class="language-none">void Create_BST(BiTree &amp;T, KeyType str[], int n)&#123;
-	&#x2F;&#x2F;用关键字数组str[]建立一个二叉排序树
-	int i&#x3D;0;
-	T&#x3D;NULL;
-	while(i&lt;n)&#123;
-		BST_Insert(T,str[i++]);
-	&#125;
-&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs arduino"><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">Create_BST</span><span class="hljs-params">(BiTree &amp;T, KeyType str[], <span class="hljs-type">int</span> n)</span></span>&#123;<br>	<span class="hljs-comment">//用关键字数组str[]建立一个二叉排序树</span><br>	<span class="hljs-type">int</span> i=<span class="hljs-number">0</span>;<br>	T=<span class="hljs-literal">NULL</span>;<br>	<span class="hljs-keyword">while</span>(i&lt;n)&#123;<br>		<span class="hljs-built_in">BST_Insert</span>(T,str[i++]);<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 <ul>
 <li><h2 id="二叉排序树的非递归查找-类比线性表的二分查找"><a href="#二叉排序树的非递归查找-类比线性表的二分查找" class="headerlink" title="二叉排序树的非递归查找(类比线性表的二分查找)"></a>二叉排序树的非递归查找(类比线性表的二分查找)</h2></li>
 </ul>
-<pre class="line-numbers language-none"><code class="language-none">&#x2F;&#x2F;查找函数返回指向关键字值为key的结点指针，若不存在则返回NULL
-BSTNode *BST_Search(BiTree T, Elemtype key, BSTNode *&amp;p)&#123; 
-	p&#x3D;NULL;		&#x2F;&#x2F;p指向被查找结点的双亲，用于插入或删除操作
-	while(key!&#x3D;T-&gt;data&amp;&amp;T!&#x3D;NULL)&#123;
-		p&#x3D;T;
-		if(key&lt;T-&gt;data)
-			T&#x3D;T-&gt;lchild;
-		else
-			T&#x3D;T-&gt;rchild;
-	&#125;
-	return T;
-&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<figure class="highlight r"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs r"><span class="hljs-operator">/</span><span class="hljs-operator">/</span>查找函数返回指向关键字值为key的结点指针，若不存在则返回<span class="hljs-literal">NULL</span><br>BSTNode <span class="hljs-operator">*</span>BST_Search<span class="hljs-punctuation">(</span>BiTree <span class="hljs-built_in">T</span><span class="hljs-punctuation">,</span> Elemtype key<span class="hljs-punctuation">,</span> BSTNode <span class="hljs-operator">*</span><span class="hljs-operator">&amp;</span>p<span class="hljs-punctuation">)</span><span class="hljs-punctuation">&#123;</span> <br>	p<span class="hljs-operator">=</span><span class="hljs-literal">NULL</span>;		<span class="hljs-operator">/</span><span class="hljs-operator">/</span>p指向被查找结点的双亲，用于插入或删除操作<br>	<span class="hljs-keyword">while</span><span class="hljs-punctuation">(</span>key<span class="hljs-operator">!=</span><span class="hljs-built_in">T</span><span class="hljs-operator">-&gt;</span>data<span class="hljs-operator">&amp;&amp;</span><span class="hljs-built_in">T</span><span class="hljs-operator">!=</span><span class="hljs-literal">NULL</span><span class="hljs-punctuation">)</span><span class="hljs-punctuation">&#123;</span><br>		p<span class="hljs-operator">=</span><span class="hljs-built_in">T</span>;<br>		<span class="hljs-keyword">if</span><span class="hljs-punctuation">(</span>key<span class="hljs-operator">&lt;</span><span class="hljs-built_in">T</span><span class="hljs-operator">-&gt;</span>data<span class="hljs-punctuation">)</span><br>			<span class="hljs-built_in">T</span><span class="hljs-operator">=</span><span class="hljs-built_in">T</span><span class="hljs-operator">-&gt;</span>lchild;<br>		<span class="hljs-keyword">else</span><br>			<span class="hljs-built_in">T</span><span class="hljs-operator">=</span><span class="hljs-built_in">T</span><span class="hljs-operator">-&gt;</span>rchild;<br>	<span class="hljs-punctuation">&#125;</span><br>	<span class="hljs-built_in">return</span> <span class="hljs-built_in">T</span>;<br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
 <ul>
 <li><h2 id="判断给定的二叉树是否是二叉排序树"><a href="#判断给定的二叉树是否是二叉排序树" class="headerlink" title="判断给定的二叉树是否是二叉排序树"></a>判断给定的二叉树是否是二叉排序树</h2></li>
 </ul>
-<h3 id="中序遍历序列为递增有序序列的二叉树即为二叉排序树。"><a href="#中序遍历序列为递增有序序列的二叉树即为二叉排序树。" class="headerlink" title="中序遍历序列为递增有序序列的二叉树即为二叉排序树。"></a><code>中序遍历序列为递增有序序列的二叉树即为二叉排序树。</code></h3><pre class="line-numbers language-none"><code class="language-none">KeyType predt&#x3D;-65535;
-
-int JudgeBST(BiTree T)&#123;
-	int b1,b2;
-	if(T&#x3D;&#x3D;NULL)
-		return 1;
-	else&#123;
-		b1&#x3D;JudgeBST(T-&gt;lchild);
-		if(b1&#x3D;&#x3D;0||T-&gt;data&lt;predt)
-			return 0;
-		predt&#x3D;T-&gt;data;
-		b2&#x3D;JudgeBST(T-&gt;rchild);
-		return b2;
-	&#125;
-&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h3 id="中序遍历序列为递增有序序列的二叉树即为二叉排序树。"><a href="#中序遍历序列为递增有序序列的二叉树即为二叉排序树。" class="headerlink" title="中序遍历序列为递增有序序列的二叉树即为二叉排序树。"></a><code>中序遍历序列为递增有序序列的二叉树即为二叉排序树。</code></h3><figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs routeros">KeyType <span class="hljs-attribute">predt</span>=-65535;<br><br>int JudgeBST(BiTree T)&#123;<br>	int b1,b2;<br>	<span class="hljs-keyword">if</span>(<span class="hljs-attribute">T</span>==NULL)<br>		return 1;<br>	<span class="hljs-keyword">else</span>&#123;<br>		<span class="hljs-attribute">b1</span>=JudgeBST(T-&gt;lchild);<br>		<span class="hljs-keyword">if</span>(<span class="hljs-attribute">b1</span>==0||T-&gt;data&lt;predt)<br>			return 0;<br>		<span class="hljs-attribute">predt</span>=T-&gt;data;<br>		<span class="hljs-attribute">b2</span>=JudgeBST(T-&gt;rchild);<br>		return b2;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 <h1 id="平衡二叉树"><a href="#平衡二叉树" class="headerlink" title="平衡二叉树"></a>平衡二叉树</h1><p>平衡二叉树是二叉排序树的演变与进化。 </p>
 <p>二叉排序树在结点插入的顺序不同时，性能可能有所不同。 </p>
 <p>举个极端例子，当用一个顺序序列建立二叉排序树时，结点的数量等于二叉树的高。此时查询一个结点的时间复杂度与单链表相同，为O(n)。这与我们想要的时间复杂度O($\log_2 n$)相距甚远。 </p>
@@ -329,7 +283,7 @@ int JudgeBST(BiTree T)&#123;
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.7.0" defer></script>
+  <script src="/js/theme.js?v=2.8.0" defer></script>
   
 </body>
 </html>
