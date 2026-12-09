@@ -216,6 +216,20 @@
       wrap.appendChild(body);
       body.appendChild(block);
 
+      // 手机端默认自动换行：窄屏不用来回划也能看全代码；点「换行」可切回横向滚动
+      if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
+        wrap.classList.add('is-wrapped');
+      }
+      var wrapBtn = doc.createElement('button');
+      wrapBtn.type = 'button';
+      wrapBtn.className = 'code-toggle code-wrap-btn';
+      wrapBtn.textContent = wrap.classList.contains('is-wrapped') ? '横向滚动' : '自动换行';
+      wrapBtn.addEventListener('click', function () {
+        var wrapped = wrap.classList.toggle('is-wrapped');
+        wrapBtn.textContent = wrapped ? '横向滚动' : '自动换行';
+      });
+      actions.appendChild(wrapBtn);
+
       // 长代码块默认折叠，避免一篇文章被大段代码拉得过长
       if (target.scrollHeight > 440) {
         wrap.classList.add('is-collapsible');

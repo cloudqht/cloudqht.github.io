@@ -80,20 +80,20 @@ html[data-theme="dark"] {
     --code-head-bg: #1d2128;
     --code-gutter-bg: #191d23;
     --code-gutter-fg: #6b7280;
-    --hl-keyword: #c678dd;
-    --hl-string: #98c379;
-    --hl-number: #d19a66;
-    --hl-comment: #7f848e;
-    --hl-title: #61afef;
-    --hl-builtin: #e5c07b;
-    --hl-type: #e5c07b;
-    --hl-literal: #56b6c2;
-    --hl-attr: #d19a66;
-    --hl-meta: #7f848e;
-    --hl-variable: #e06c75;
-    --hl-symbol: #61afef;
-    --hl-addition-bg: rgba(152, 195, 121, .12);
-    --hl-deletion-bg: rgba(224, 108, 117, .12);
+    --hl-keyword: #c586c0;
+    --hl-string: #ce9178;
+    --hl-number: #b5cea8;
+    --hl-comment: #6a9955;
+    --hl-title: #dcdcaa;
+    --hl-builtin: #4ec9b0;
+    --hl-type: #4ec9b0;
+    --hl-literal: #569cd6;
+    --hl-attr: #9cdcfe;
+    --hl-meta: #808080;
+    --hl-variable: #9cdcfe;
+    --hl-symbol: #dcdcaa;
+    --hl-addition-bg: rgba(78, 201, 176, .12);
+    --hl-deletion-bg: rgba(241, 118, 118, .12);
   }
 }
 
@@ -516,7 +516,15 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   overflow: hidden;
   box-shadow: var(--shadow-sm);
 }
-.code-body { position: relative; }
+/* 横向滚动发生在这一层：把整块代码按内容撑开，让外层可左右划。
+   行号列用 sticky 固定在左侧，滚动时代码动、行号不动。 */
+.code-body {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
 .code-head {
   display: flex;
   align-items: center;
@@ -536,8 +544,22 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
 }
 .code-actions { display: flex; align-items: center; gap: 6px; }
 
+/* 自动换行模式：长行折进容器宽度，手机端无需左右划。
+   行号仍与首行对齐；整行折行时 .line 自然增高，两者同步。 */
+.code-wrap.is-wrapped .code-body { overflow-x: hidden; }
+.code-wrap.is-wrapped figure.highlight,
+.code-wrap.is-wrapped figure.highlight table { width: 100%; }
+.code-wrap.is-wrapped figure.highlight .code pre,
+.code-wrap.is-wrapped figure.highlight .code code,
+.code-wrap.is-wrapped .code-body > pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.code-wrap.is-wrapped figure.highlight .gutter .line { display: block; }
+
 /* 长代码块折叠 */
-.code-wrap.is-collapsible .code-body { max-height: 440px; overflow: hidden; }
+.code-wrap.is-collapsible .code-body { max-height: 440px; }
 .code-wrap.is-collapsible.expanded .code-body { max-height: none; }
 .code-wrap.is-collapsible:not(.expanded) .code-body::after {
   content: '';
@@ -564,9 +586,19 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   border-radius: 0;
   background: transparent;
   box-shadow: none;
+  /* 关键：不要用 overflow:hidden 裁掉超宽代码；让内容撑开由 .code-body 滚动 */
+  overflow: visible;
 }
+.code-wrap .code-body > pre { width: max-content; min-width: 100%; }
 .post-content figure.highlight table { width: 100%; border-collapse: collapse; }
+.code-wrap figure.highlight table { width: max-content; min-width: 100%; }
 .post-content figure.highlight td { padding: 0; border: 0; vertical-align: top; }
+/* 行号固定在左侧，横向滚动时不被带走 */
+.code-wrap figure.highlight .gutter {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
 
 .post-content figure.highlight .gutter {
   width: 1%;
@@ -584,7 +616,7 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   background: none;
   border: 0;
 }
-.post-content figure.highlight .code { padding: 12px 16px; overflow-x: auto; }
+.post-content figure.highlight .code { padding: 12px 16px; }
 .post-content figure.highlight .code pre,
 .post-content figure.highlight .gutter pre,
 .post-content figure.highlight .line,
@@ -599,7 +631,7 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
 .post-content figure.highlight .code pre,
 .post-content figure.highlight .gutter pre,
 .code-wrap .code-body > pre { margin: 0; padding: 0; background: none; border: 0; }
-.code-wrap .code-body > pre { padding: 12px 16px; overflow-x: auto; }
+.code-wrap .code-body > pre { padding: 12px 16px; }
 /* gutter 的 <br> 已经负责换行，.line 必须保持 inline */
 .post-content figure.highlight .gutter .line { display: inline; min-height: 0; }
 .post-content figure.highlight figcaption {
@@ -617,37 +649,39 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
    attr / property / variable / meta / params / subst / operator …
    这里统一用 CSS 变量，随 data-theme 自动切换。
    --------------------------------------------------------------------------- */
+/* VS Code Light+ 风格（接近 Shiki github-light 观感） */
 :root {
-  --hl-keyword: #a626a4;
-  --hl-string: #50a14f;
-  --hl-number: #986801;
-  --hl-comment: #a0a1a7;
-  --hl-title: #4078f2;
-  --hl-builtin: #c18401;
-  --hl-type: #c18401;
-  --hl-literal: #0184bc;
-  --hl-attr: #986801;
-  --hl-meta: #a0a1a7;
-  --hl-variable: #e45649;
-  --hl-symbol: #4078f2;
-  --hl-addition-bg: rgba(80, 161, 79, 0.12);
-  --hl-deletion-bg: rgba(228, 86, 73, 0.12);
+  --hl-keyword: #af00db;
+  --hl-string: #a31515;
+  --hl-number: #098658;
+  --hl-comment: #008000;
+  --hl-title: #795e26;
+  --hl-builtin: #267f99;
+  --hl-type: #267f99;
+  --hl-literal: #0000ff;
+  --hl-attr: #e50000;
+  --hl-meta: #808080;
+  --hl-variable: #001080;
+  --hl-symbol: #795e26;
+  --hl-addition-bg: rgba(38, 127, 153, 0.12);
+  --hl-deletion-bg: rgba(229, 0, 0, 0.10);
 }
+/* VS Code Dark+ 风格（接近 Shiki github-dark / one-dark-pro 观感） */
 html[data-theme='dark'] {
-  --hl-keyword: #c678dd;
-  --hl-string: #98c379;
-  --hl-number: #d19a66;
-  --hl-comment: #7f848e;
-  --hl-title: #61afef;
-  --hl-builtin: #e5c07b;
-  --hl-type: #e5c07b;
-  --hl-literal: #56b6c2;
-  --hl-attr: #d19a66;
-  --hl-meta: #7f848e;
-  --hl-variable: #e06c75;
-  --hl-symbol: #61afef;
-  --hl-addition-bg: rgba(152, 195, 121, 0.12);
-  --hl-deletion-bg: rgba(224, 108, 117, 0.12);
+  --hl-keyword: #c586c0;
+  --hl-string: #ce9178;
+  --hl-number: #b5cea8;
+  --hl-comment: #6a9955;
+  --hl-title: #dcdcaa;
+  --hl-builtin: #4ec9b0;
+  --hl-type: #4ec9b0;
+  --hl-literal: #569cd6;
+  --hl-attr: #9cdcfe;
+  --hl-meta: #808080;
+  --hl-variable: #9cdcfe;
+  --hl-symbol: #dcdcaa;
+  --hl-addition-bg: rgba(78, 201, 176, 0.12);
+  --hl-deletion-bg: rgba(241, 118, 118, 0.12);
 }
 
 /* 注意：hexo-util 在 hljs:true 时输出的 class 带 hljs- 前缀
