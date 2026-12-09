@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.6.0">
+<link rel="stylesheet" href="/css/style.css?v=2.7.0">
 
 
 <style>
@@ -133,16 +133,89 @@
     <h1 id="后序遍历"><a href="#后序遍历" class="headerlink" title="后序遍历"></a>后序遍历</h1><ul>
 <li><h2 id="后序非递归遍历"><a href="#后序非递归遍历" class="headerlink" title="后序非递归遍历"></a>后序非递归遍历</h2><code>利用栈进行非递归遍历。</code><br>算法思想：因为后序非递归遍历二叉树的顺序是先访问左子树，再访问右子树，最后访问根结点，用堆栈存储结点，必须分清返回根结点时，是从左子树返回的，还是从右子树返回的。故要使用辅助指针 r，其指向最近访问过的结点。</li>
 </ul>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-keyword">void</span> <span class="hljs-title class_">PostOrder</span>(<span class="hljs-title class_">Bitree</span> T)&#123; <br>	<span class="hljs-title class_">InitStack</span>(S); <br>	p=T; <br>	r=NULL;		<span class="hljs-comment">//标志指针 </span><br>	<span class="hljs-keyword">while</span>(p||!<span class="hljs-title function_">isEmpty</span>(S))&#123; <br>		<span class="hljs-keyword">if</span>(p)&#123;	<span class="hljs-comment">//走到最左边 </span><br>			<span class="hljs-title function_">push</span>(S,p);	<span class="hljs-comment">//结点入栈</span><br>		&#125;<span class="hljs-keyword">else</span>&#123;<br>			<span class="hljs-title class_">GetTop</span>(S,p);	<span class="hljs-comment">//取栈顶结点</span><br>			<span class="hljs-keyword">if</span>(p-&gt;rchild&amp;&amp;p-&gt;rchild!=r)&#123;<br>				p=p-&gt;rchild;	<span class="hljs-comment">//转向右</span><br>				<span class="hljs-title function_">push</span>(S,p);<br>				p=p-&gt;lchild;	<span class="hljs-comment">//再向左</span><br>				<br>			&#125;<span class="hljs-keyword">else</span>&#123;<br>				<span class="hljs-title function_">pop</span>(S,p);<br>				<span class="hljs-title function_">visit</span>(p);<br>				r=p;	<span class="hljs-comment">//指向最近访问的结点</span><br>				p=NULL;<br>			&#125;<br>		&#125;<span class="hljs-comment">//else</span><br>	&#125;<span class="hljs-comment">//while</span><br>&#125; <br></code></pre></td></tr></table></figure>
+<pre class="line-numbers language-none"><code class="language-none">void PostOrder(Bitree T)&#123; 
+	InitStack(S); 
+	p&#x3D;T; 
+	r&#x3D;NULL;		&#x2F;&#x2F;标志指针 
+	while(p||!isEmpty(S))&#123; 
+		if(p)&#123;	&#x2F;&#x2F;走到最左边 
+			push(S,p);	&#x2F;&#x2F;结点入栈
+		&#125;else&#123;
+			GetTop(S,p);	&#x2F;&#x2F;取栈顶结点
+			if(p-&gt;rchild&amp;&amp;p-&gt;rchild!&#x3D;r)&#123;
+				p&#x3D;p-&gt;rchild;	&#x2F;&#x2F;转向右
+				push(S,p);
+				p&#x3D;p-&gt;lchild;	&#x2F;&#x2F;再向左
+				
+			&#125;else&#123;
+				pop(S,p);
+				visit(p);
+				r&#x3D;p;	&#x2F;&#x2F;指向最近访问的结点
+				p&#x3D;NULL;
+			&#125;
+		&#125;&#x2F;&#x2F;else
+	&#125;&#x2F;&#x2F;while
+&#125; <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <h1 id="通过遍历求二叉树的高"><a href="#通过遍历求二叉树的高" class="headerlink" title="通过遍历求二叉树的高"></a>通过遍历求二叉树的高</h1><ul>
 <li><h2 id="（非递归）通过队列进行层次遍历求二叉树的高"><a href="#（非递归）通过队列进行层次遍历求二叉树的高" class="headerlink" title="（非递归）通过队列进行层次遍历求二叉树的高"></a>（非递归）通过队列进行层次遍历求二叉树的高</h2></li>
 </ul>
-<figure class="highlight xl"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs xl"><span class="hljs-comment">//当level+1时，出队结点front结点正好是该层的最右结点， </span><br><span class="hljs-comment">//而且此时rear结点为下层的最右结点。因为front结点右孩子就是rear结点 </span><br><br>int Btdepth1(BiTree T)&#123;<br>	int level=<span class="hljs-number">0</span>,rear=-<span class="hljs-number">1</span>,front=-<span class="hljs-number">1</span>;<br>	int last=<span class="hljs-number">0</span>;		<span class="hljs-comment">//标志尾指针即二叉树本层的最右结点</span><br>	BiTree Q[MaxSize], p;<br>	Q[++rear]=T;<br>	<span class="hljs-keyword">while</span>(front&lt;rear)&#123;<br>			p=Q[++front];<br>		<span class="hljs-function"><span class="hljs-title">if</span>(p-&gt;</span>lchild!=NULL)&#123;	<span class="hljs-comment">//若有左右子树，将左右子结点入队</span><br>			Q[++<span class="hljs-function"><span class="hljs-title">rear</span>]=p-&gt;</span>lchild;		<br>		&#125;<br>		<span class="hljs-function"><span class="hljs-title">if</span>(p-&gt;</span>rchild!=NULL)&#123;<br>			Q[++<span class="hljs-function"><span class="hljs-title">rear</span>]=p-&gt;</span>rchild;<br>		&#125;<br>		<span class="hljs-keyword">if</span>(front==last)&#123;		<span class="hljs-comment">//出队结点正好是层次遍历该层的最右结点，则level+1</span><br>			level++;<br>			last=rear;		<span class="hljs-comment">//last结点重新指向下层的最右结点</span><br>		&#125;<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+<pre class="line-numbers language-none"><code class="language-none">&#x2F;&#x2F;当level+1时，出队结点front结点正好是该层的最右结点， 
+&#x2F;&#x2F;而且此时rear结点为下层的最右结点。因为front结点右孩子就是rear结点 
+
+int Btdepth1(BiTree T)&#123;
+	int level&#x3D;0,rear&#x3D;-1,front&#x3D;-1;
+	int last&#x3D;0;		&#x2F;&#x2F;标志尾指针即二叉树本层的最右结点
+	BiTree Q[MaxSize], p;
+	Q[++rear]&#x3D;T;
+	while(front&lt;rear)&#123;
+			p&#x3D;Q[++front];
+		if(p-&gt;lchild!&#x3D;NULL)&#123;	&#x2F;&#x2F;若有左右子树，将左右子结点入队
+			Q[++rear]&#x3D;p-&gt;lchild;		
+		&#125;
+		if(p-&gt;rchild!&#x3D;NULL)&#123;
+			Q[++rear]&#x3D;p-&gt;rchild;
+		&#125;
+		if(front&#x3D;&#x3D;last)&#123;		&#x2F;&#x2F;出队结点正好是层次遍历该层的最右结点，则level+1
+			level++;
+			last&#x3D;rear;		&#x2F;&#x2F;last结点重新指向下层的最右结点
+		&#125;
+	&#125;
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <ul>
 <li><h2 id="递归方法求二叉树的高"><a href="#递归方法求二叉树的高" class="headerlink" title="递归方法求二叉树的高"></a>递归方法求二叉树的高</h2></li>
 </ul>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-built_in">int</span> <span class="hljs-title class_">Btdepth2</span>(<span class="hljs-title class_">BiTree</span> T)&#123;<br>	<span class="hljs-keyword">if</span>(T==NULL)<br>		<span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>	<span class="hljs-built_in">int</span> ldep=<span class="hljs-title class_">Btdepth2</span>(T-&gt;lchild);<br>	<span class="hljs-built_in">int</span> rdep=<span class="hljs-title class_">Btdepth2</span>(T-&gt;rchild);<br>	<span class="hljs-keyword">if</span>(ldep&gt;rdep)<br>		<span class="hljs-keyword">return</span> ldep+<span class="hljs-number">1</span>;<br>	<span class="hljs-keyword">else</span><br>		<span class="hljs-keyword">return</span> rdep+<span class="hljs-number">1</span>;<br>	<br>&#125;<br></code></pre></td></tr></table></figure>
-<h1 id="判断是否是小根堆"><a href="#判断是否是小根堆" class="headerlink" title="判断是否是小根堆"></a>判断是否是小根堆</h1><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs go"><span class="hljs-comment">//将顺序表L[1...n]看成一个完全二叉树，扫描所有分支结点，当遇到孩子结点的关键字小于根节点关键字返回false,扫描完则返回true.</span><br><span class="hljs-type">bool</span> IsMinHeap(ElemType A[], <span class="hljs-type">int</span> <span class="hljs-built_in">len</span>)&#123;<br>	<span class="hljs-comment">//判断是否有单分支结点</span><br>	<span class="hljs-keyword">if</span>(<span class="hljs-built_in">len</span>%<span class="hljs-number">2</span>==<span class="hljs-number">0</span>)&#123;<br>		<span class="hljs-comment">//小根堆特点：双亲结点小于子结点，子结点顺序随意，此处len/2为双亲结点，len结点为子结点</span><br>		<span class="hljs-keyword">if</span>(A[<span class="hljs-built_in">len</span>/<span class="hljs-number">2</span>]&gt;A[<span class="hljs-built_in">len</span>])&#123;<br>			<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>		&#125;<br>		<span class="hljs-keyword">else</span>&#123;<br>			<span class="hljs-keyword">for</span>(i=<span class="hljs-built_in">len</span>/<span class="hljs-number">2</span><span class="hljs-number">-1</span>;i&gt;<span class="hljs-number">0</span>;i--)<br>				<span class="hljs-keyword">if</span>(A[i]&gt;A[i*<span class="hljs-number">2</span>]||A[i]&gt;A[i*<span class="hljs-number">2</span>+<span class="hljs-number">1</span>])<br>					<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>		&#125;<br>	&#125;<br>	<span class="hljs-keyword">else</span>&#123;<br>		<span class="hljs-keyword">for</span>(i=<span class="hljs-built_in">len</span>/<span class="hljs-number">2</span>;i&gt;<span class="hljs-number">0</span>;i--)<br>			<span class="hljs-keyword">if</span>(A[i]&gt;A[i*<span class="hljs-number">2</span>]||A[i]&gt;A[i*<span class="hljs-number">2</span>+<span class="hljs-number">1</span>])<br>				<span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>	&#125;<br>		<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>&#125;<br></code></pre></td></tr></table></figure>
+<pre class="line-numbers language-none"><code class="language-none">int Btdepth2(BiTree T)&#123;
+	if(T&#x3D;&#x3D;NULL)
+		return 0;
+	int ldep&#x3D;Btdepth2(T-&gt;lchild);
+	int rdep&#x3D;Btdepth2(T-&gt;rchild);
+	if(ldep&gt;rdep)
+		return ldep+1;
+	else
+		return rdep+1;
+	
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h1 id="判断是否是小根堆"><a href="#判断是否是小根堆" class="headerlink" title="判断是否是小根堆"></a>判断是否是小根堆</h1><pre class="line-numbers language-none"><code class="language-none">&#x2F;&#x2F;将顺序表L[1...n]看成一个完全二叉树，扫描所有分支结点，当遇到孩子结点的关键字小于根节点关键字返回false,扫描完则返回true.
+bool IsMinHeap(ElemType A[], int len)&#123;
+	&#x2F;&#x2F;判断是否有单分支结点
+	if(len%2&#x3D;&#x3D;0)&#123;
+		&#x2F;&#x2F;小根堆特点：双亲结点小于子结点，子结点顺序随意，此处len&#x2F;2为双亲结点，len结点为子结点
+		if(A[len&#x2F;2]&gt;A[len])&#123;
+			return false;
+		&#125;
+		else&#123;
+			for(i&#x3D;len&#x2F;2-1;i&gt;0;i--)
+				if(A[i]&gt;A[i*2]||A[i]&gt;A[i*2+1])
+					return false;
+		&#125;
+	&#125;
+	else&#123;
+		for(i&#x3D;len&#x2F;2;i&gt;0;i--)
+			if(A[i]&gt;A[i*2]||A[i]&gt;A[i*2+1])
+				return false;
+	&#125;
+		return true;
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
   </div>
 
   
@@ -273,7 +346,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.6.0" defer></script>
+  <script src="/js/theme.js?v=2.7.0" defer></script>
   
 </body>
 </html>

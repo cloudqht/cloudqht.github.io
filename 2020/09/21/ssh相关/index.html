@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.6.0">
+<link rel="stylesheet" href="/css/style.css?v=2.7.0">
 
 
 <style>
@@ -132,13 +132,14 @@
   <div class="post-content" id="post-content">
     <h3 id="Windows10下github生成SSH公钥"><a href="#Windows10下github生成SSH公钥" class="headerlink" title="Windows10下github生成SSH公钥"></a>Windows10下github生成SSH公钥</h3><ol>
 <li>安装git，从程序目录打开 “Git Bash” </li>
-<li><code>ssh-keygen -t rsa -C &quot;email@email.com&quot; </code>,<a href="mailto:&#101;&#x6d;&#97;&#105;&#x6c;&#x40;&#x65;&#109;&#x61;&#105;&#108;&#x2e;&#x63;&#111;&#109;">email@email.com</a>是自己github账号 </li>
+<li><code>ssh-keygen -t rsa -C &quot;email@email.com&quot; </code>,<a href="mailto:&#x65;&#x6d;&#97;&#x69;&#x6c;&#64;&#101;&#x6d;&#x61;&#x69;&#x6c;&#46;&#x63;&#111;&#109;">email@email.com</a>是自己github账号 </li>
 <li>提醒你输入key的名称，你可以不用输入，一路回车，就OK了；</li>
 <li>一般会在用户目录下生成三个文件，例如我生成的文件在C:\Users\SmallHacker.ssh目录下 </li>
 <li>进入该用户的目录下用命令cat id_rsa.pub打开文件并复制里面的全部内容； </li>
 <li>打开github账号–&gt;Settings–&gt;SSH and GPG keys–&gt;New SSH key,并把复制好的内容全部粘贴进去</li>
 </ol>
-<h3 id="ssh免密登录"><a href="#ssh免密登录" class="headerlink" title="ssh免密登录"></a>ssh免密登录</h3><figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dockerfile">ssh-keygen -t rsa<br>ssh-<span class="hljs-keyword">copy</span><span class="language-bash">-<span class="hljs-built_in">id</span> -i ~/.ssh/id_rsa.pub root@主机名</span><br></code></pre></td></tr></table></figure>
+<h3 id="ssh免密登录"><a href="#ssh免密登录" class="headerlink" title="ssh免密登录"></a>ssh免密登录</h3><pre class="line-numbers language-none"><code class="language-none">ssh-keygen -t rsa
+ssh-copy-id -i ~&#x2F;.ssh&#x2F;id_rsa.pub root@主机名<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 
 
   </div>
@@ -271,7 +272,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.6.0" defer></script>
+  <script src="/js/theme.js?v=2.7.0" defer></script>
   
 </body>
 </html>

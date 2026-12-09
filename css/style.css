@@ -544,11 +544,13 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
 }
 .code-actions { display: flex; align-items: center; gap: 6px; }
 
-/* 自动换行模式：长行折进容器宽度，手机端无需左右划。
-   行号仍与首行对齐；整行折行时 .line 自然增高，两者同步。 */
+/* 自动换行模式：长行折进容器宽度，不用来回划。
+   注意：代码折行后一个逻辑行会占多个视觉行，行号无法逐行对齐，
+   所以此模式隐藏行号列（横向滚动模式下行号正常显示且 sticky 固定）。 */
 .code-wrap.is-wrapped .code-body { overflow-x: hidden; }
 .code-wrap.is-wrapped figure.highlight,
 .code-wrap.is-wrapped figure.highlight table { width: 100%; }
+.code-wrap.is-wrapped figure.highlight .gutter { display: none; }
 .code-wrap.is-wrapped figure.highlight .code pre,
 .code-wrap.is-wrapped figure.highlight .code code,
 .code-wrap.is-wrapped .code-body > pre {
@@ -556,7 +558,6 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   word-break: break-word;
   overflow-wrap: anywhere;
 }
-.code-wrap.is-wrapped figure.highlight .gutter .line { display: block; }
 
 /* 长代码块折叠 */
 .code-wrap.is-collapsible .code-body { max-height: 440px; }
@@ -755,6 +756,90 @@ html[data-theme='dark'] {
 .post-content figure.highlight .emphasis { font-style: italic; }
 .post-content figure.highlight .hljs-strong,
 .post-content figure.highlight .strong { font-weight: 700; }
+
+/* ---------------------------------------------------------------------------
+   prismjs 结构：figure.highlight > pre.line-numbers > code > span.token-*
+   行号在 .line-numbers-rows 里（每个 span 一行），不用 gutter 表格。
+   --------------------------------------------------------------------------- */
+.code-wrap > .code-body > pre[class*='language-'],
+.code-wrap figure.highlight > pre[class*='language-'] {
+  margin: 0;
+  padding: 12px 16px 12px 52px; /* 左侧留出行号列宽度 */
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  position: relative;
+}
+.code-wrap > .code-body > pre[class*='language-'] > code,
+.code-wrap figure.highlight > pre[class*='language-'] > code {
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  line-height: 1.65;
+  white-space: pre;
+  font-variant-ligatures: contextual;
+}
+/* prism 的行号容器绝对定位到左侧，代码本身保持 inline 排版不被破坏 */
+.line-numbers-rows {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  color: var(--code-gutter-fg);
+  padding-right: 10px;
+  width: 44px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  line-height: 1.65;
+  pointer-events: none;
+}
+.line-numbers-rows > span { display: block; height: 1.65em; }
+.line-numbers-rows > span::before { content: attr(data-n); }
+
+/* token-* → 复用同一套 VS Code 配色变量（prism 输出可能是裸 pre，不限定 figure） */
+.post-content .token.keyword,
+.post-content .token.atrule,
+.post-content .token.important { color: var(--hl-keyword); }
+.post-content .token.string,
+.post-content .token.char,
+.post-content .token.attr-value { color: var(--hl-string); }
+.post-content .token.number,
+.post-content .token.boolean,
+.post-content .token.constant { color: var(--hl-number); }
+.post-content .token.comment,
+.post-content .token.prolog,
+.post-content .token.doctype,
+.post-content .token.cdata { color: var(--hl-comment); font-style: italic; }
+.post-content .token.function,
+.post-content .token.class-name { color: var(--hl-title); }
+.post-content .token.builtin,
+.post-content .token.type,
+.post-content .token.namespace { color: var(--hl-builtin); }
+.post-content .token.tag,
+.post-content .token.selector { color: var(--hl-literal); }
+.post-content .token.attr-name,
+.post-content .token.property,
+.post-content .token.variable { color: var(--hl-attr); }
+.post-content .token.operator,
+.post-content .token.punctuation,
+.post-content .token.entity { color: inherit; }
+.post-content .token.regex { color: var(--hl-string); }
+.post-content .token.deleted { color: var(--hl-variable); background: var(--hl-deletion-bg); }
+.post-content .token.inserted { color: var(--hl-string); background: var(--hl-addition-bg); }
+/* prism 细分 token 归到主类 */
+.post-content .token.directive-hash,
+.post-content .token.macro-name,
+.post-content .token.expression { color: inherit; }
+.post-content .token.macro { color: var(--hl-keyword); }
+
+/* prism 换行模式：行号列隐藏，代码折行 */
+.code-wrap.is-wrapped > .code-body > pre[class*='language-'],
+.code-wrap.is-wrapped figure.highlight > pre[class*='language-'] { display: block; padding: 12px 16px; }
+.code-wrap.is-wrapped .line-numbers-rows { display: none; }
+.code-wrap.is-wrapped > .code-body > pre[class*='language-'] > code,
+.code-wrap.is-wrapped figure.highlight > pre[class*='language-'] > code { white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; }
 
 /* 代码块顶部操作按钮：常驻显示，不再靠 hover 才出现 */
 .code-toggle,

@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.6.0">
+<link rel="stylesheet" href="/css/style.css?v=2.7.0">
 
 
 <style>
@@ -130,8 +130,46 @@
   </header>
 
   <div class="post-content" id="post-content">
-    <h2 id="BFS（Breadth-First-Search-广度优先搜索"><a href="#BFS（Breadth-First-Search-广度优先搜索" class="headerlink" title="BFS（Breadth-First-Search,广度优先搜索)"></a>BFS（Breadth-First-Search,广度优先搜索)</h2><figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><code class="hljs dns">bool visited[MAX_VERTEX_NUM]<span class="hljs-comment">;</span><br>void BFSTraverse<span class="hljs-punctuation">(</span>Graph G<span class="hljs-punctuation">)</span>&#123;<br>	for<span class="hljs-punctuation">(</span>i=<span class="hljs-number">0</span><span class="hljs-comment">;i&lt;G.vexnum;i++)&#123;</span><br>		visited[i]=FALSE<span class="hljs-comment">;</span><br>	&#125;<br>	InitQueue<span class="hljs-punctuation">(</span>Q<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	for<span class="hljs-punctuation">(</span>i=<span class="hljs-number">0</span><span class="hljs-comment">;i&lt;G.vexnum;i++)</span><br>		if<span class="hljs-punctuation">(</span>!visited[i]<span class="hljs-punctuation">)</span><br>			BFS<span class="hljs-punctuation">(</span>G,i<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>&#125;<br>void BFS<span class="hljs-punctuation">(</span>Graph G, int v<span class="hljs-punctuation">)</span>&#123;<br>	visit<span class="hljs-punctuation">(</span>v<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	visited[v]=TRUE<span class="hljs-comment">;</span><br>	Enqueue<span class="hljs-punctuation">(</span>Q,v<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	while<span class="hljs-punctuation">(</span>!isEmpty<span class="hljs-punctuation">(</span>Q<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span>&#123;<br>		Dequeue<span class="hljs-punctuation">(</span>Q,v<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>		for<span class="hljs-punctuation">(</span>w=FirstNeighbor<span class="hljs-punctuation">(</span>G,v<span class="hljs-punctuation">)</span><span class="hljs-comment">;w&gt;=0;w=NextNeighbor(G,V,W))&#123;</span><br>			if<span class="hljs-punctuation">(</span>!isvisited<span class="hljs-punctuation">(</span>w<span class="hljs-punctuation">)</span><span class="hljs-punctuation">)</span><br>				visit<span class="hljs-punctuation">(</span>w<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>				visited[w]=TRUE<span class="hljs-comment">;</span><br>				Enqueue<span class="hljs-punctuation">(</span>Q,w<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>		&#125;	<br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
-<h2 id="DFS（Depth-First-Search-深度优先搜索"><a href="#DFS（Depth-First-Search-深度优先搜索" class="headerlink" title="DFS（Depth-First-Search,深度优先搜索)"></a>DFS（Depth-First-Search,深度优先搜索)</h2><figure class="highlight dns"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs dns">bool visited[MAX_VERTEX_NUM]<span class="hljs-comment">;</span><br>void DFSTraverse<span class="hljs-punctuation">(</span>Graph G<span class="hljs-punctuation">)</span>&#123;<br>	for<span class="hljs-punctuation">(</span>v=<span class="hljs-number">0</span><span class="hljs-comment">;v&lt;G.vexnum;++v)</span><br>		visited[v]=FALSE<span class="hljs-comment">;</span><br>	for<span class="hljs-punctuation">(</span>v=<span class="hljs-number">0</span><span class="hljs-comment">;v&lt;G.vexnum;++v)</span><br>		if<span class="hljs-punctuation">(</span>!visited[v]<span class="hljs-punctuation">)</span><br>			DFS<span class="hljs-punctuation">(</span>G,v<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>&#125;<br>void DFS<span class="hljs-punctuation">(</span>Graph G, int v<span class="hljs-punctuation">)</span>&#123;<br>	visit<span class="hljs-punctuation">(</span>v<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	visited[v]=TRUE<span class="hljs-comment">;</span><br>	for<span class="hljs-punctuation">(</span>w=FirstNeighbor<span class="hljs-punctuation">(</span>G,v<span class="hljs-punctuation">)</span><span class="hljs-comment">;w&gt;=0;w=NextNeighbor(G,v,w))&#123;</span><br>		if<span class="hljs-punctuation">(</span>!visited[w]<span class="hljs-punctuation">)</span><br>			DFS<span class="hljs-punctuation">(</span>G,w<span class="hljs-punctuation">)</span><span class="hljs-comment">;</span><br>	&#125;<br>&#125;<br></code></pre></td></tr></table></figure>
+    <h2 id="BFS（Breadth-First-Search-广度优先搜索"><a href="#BFS（Breadth-First-Search-广度优先搜索" class="headerlink" title="BFS（Breadth-First-Search,广度优先搜索)"></a>BFS（Breadth-First-Search,广度优先搜索)</h2><pre class="line-numbers language-none"><code class="language-none">bool visited[MAX_VERTEX_NUM];
+void BFSTraverse(Graph G)&#123;
+	for(i&#x3D;0;i&lt;G.vexnum;i++)&#123;
+		visited[i]&#x3D;FALSE;
+	&#125;
+	InitQueue(Q);
+	for(i&#x3D;0;i&lt;G.vexnum;i++)
+		if(!visited[i])
+			BFS(G,i);
+&#125;
+void BFS(Graph G, int v)&#123;
+	visit(v);
+	visited[v]&#x3D;TRUE;
+	Enqueue(Q,v);
+	while(!isEmpty(Q))&#123;
+		Dequeue(Q,v);
+		for(w&#x3D;FirstNeighbor(G,v);w&gt;&#x3D;0;w&#x3D;NextNeighbor(G,V,W))&#123;
+			if(!isvisited(w))
+				visit(w);
+				visited[w]&#x3D;TRUE;
+				Enqueue(Q,w);
+		&#125;	
+	&#125;
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="DFS（Depth-First-Search-深度优先搜索"><a href="#DFS（Depth-First-Search-深度优先搜索" class="headerlink" title="DFS（Depth-First-Search,深度优先搜索)"></a>DFS（Depth-First-Search,深度优先搜索)</h2><pre class="line-numbers language-none"><code class="language-none">bool visited[MAX_VERTEX_NUM];
+void DFSTraverse(Graph G)&#123;
+	for(v&#x3D;0;v&lt;G.vexnum;++v)
+		visited[v]&#x3D;FALSE;
+	for(v&#x3D;0;v&lt;G.vexnum;++v)
+		if(!visited[v])
+			DFS(G,v);
+&#125;
+void DFS(Graph G, int v)&#123;
+	visit(v);
+	visited[v]&#x3D;TRUE;
+	for(w&#x3D;FirstNeighbor(G,v);w&gt;&#x3D;0;w&#x3D;NextNeighbor(G,v,w))&#123;
+		if(!visited[w])
+			DFS(G,w);
+	&#125;
+&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
   </div>
 
   
@@ -262,7 +300,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.6.0" defer></script>
+  <script src="/js/theme.js?v=2.7.0" defer></script>
   
 </body>
 </html>

@@ -26,7 +26,7 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
 
-<link rel="stylesheet" href="/css/style.css?v=2.6.0">
+<link rel="stylesheet" href="/css/style.css?v=2.7.0">
 
 
 <style>
@@ -130,7 +130,35 @@
   </header>
 
   <div class="post-content" id="post-content">
-    <h2 id="由先序遍历序列和中序遍历序列确定二叉树"><a href="#由先序遍历序列和中序遍历序列确定二叉树" class="headerlink" title="由先序遍历序列和中序遍历序列确定二叉树"></a>由先序遍历序列和中序遍历序列确定二叉树</h2><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">//A,B数组存放先序和中序结点的data</span><br><span class="hljs-comment">//l1,l2,h1,h2分别为先序和中序的第一和最后一个结点下标</span><br><span class="hljs-function">BiTree <span class="hljs-title">PreInCreate</span><span class="hljs-params">(Elemtype A[], Elemtype B[], l1, h1, l2, h2)</span></span>&#123; <br>	<span class="hljs-comment">//建立根节点</span><br>	BiTNode root = <span class="hljs-keyword">new</span> BiTNode;		<span class="hljs-comment">//c写法为(BiTNode*)malloc(sizeof(BiTNode));</span><br><br>	root-&gt;data=A[l1];<br><br>	<span class="hljs-comment">//找到先序遍历头结点A[l1]结点在中序遍历中的位置</span><br>	<span class="hljs-keyword">for</span>(<span class="hljs-type">int</span> i=l2;B[i]!=root-&gt;data;i++);<br>	<br>	<span class="hljs-comment">//左右子树长度</span><br>	<span class="hljs-type">int</span> llen=i-l2;<br>	<span class="hljs-type">int</span> rlen=h2-i;<br><br>	<span class="hljs-comment">//递归建立左右子树，若len=0,则左右结点置为NULL</span><br>	<span class="hljs-keyword">if</span>(llen)<br>		root-&gt;lchild=<span class="hljs-built_in">PreInCreate</span>(Elemtype A[], Elemtype B[],<br>	 	l1<span class="hljs-number">+1</span>, l1+llen, l2, l2+llen<span class="hljs-number">-1</span>);<br>	<span class="hljs-keyword">else</span><br>		root-&gt;lchild=<span class="hljs-literal">NULL</span>;<br>	<span class="hljs-keyword">if</span>(rlen)<br>		root-&gt;rchild=<span class="hljs-built_in">PreInCreate</span>(Elemtype A[], Elemtype B[],<br>		 h1-rlen<span class="hljs-number">+1</span>, h1, h2-rlen<span class="hljs-number">+1</span>, h2);<br>	<span class="hljs-keyword">else</span>	<br>		root-&gt;rchild=<span class="hljs-literal">NULL</span>;<br><br>	<span class="hljs-keyword">return</span> root; <br>&#125;<br></code></pre></td></tr></table></figure>
+    <h2 id="由先序遍历序列和中序遍历序列确定二叉树"><a href="#由先序遍历序列和中序遍历序列确定二叉树" class="headerlink" title="由先序遍历序列和中序遍历序列确定二叉树"></a>由先序遍历序列和中序遍历序列确定二叉树</h2><pre class="line-numbers language-cpp" data-language="cpp"><code class="language-cpp"><span class="token comment">//A,B数组存放先序和中序结点的data</span>
+<span class="token comment">//l1,l2,h1,h2分别为先序和中序的第一和最后一个结点下标</span>
+BiTree <span class="token function">PreInCreate</span><span class="token punctuation">(</span>Elemtype A<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> Elemtype B<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> l1<span class="token punctuation">,</span> h1<span class="token punctuation">,</span> l2<span class="token punctuation">,</span> h2<span class="token punctuation">)</span><span class="token punctuation">&#123;</span> 
+	<span class="token comment">//建立根节点</span>
+	BiTNode root <span class="token operator">=</span> <span class="token keyword">new</span> BiTNode<span class="token punctuation">;</span>		<span class="token comment">//c写法为(BiTNode*)malloc(sizeof(BiTNode));</span>
+
+	root<span class="token operator">-></span>data<span class="token operator">=</span>A<span class="token punctuation">[</span>l1<span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+	<span class="token comment">//找到先序遍历头结点A[l1]结点在中序遍历中的位置</span>
+	<span class="token keyword">for</span><span class="token punctuation">(</span><span class="token keyword">int</span> i<span class="token operator">=</span>l2<span class="token punctuation">;</span>B<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token operator">!=</span>root<span class="token operator">-></span>data<span class="token punctuation">;</span>i<span class="token operator">++</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+	
+	<span class="token comment">//左右子树长度</span>
+	<span class="token keyword">int</span> llen<span class="token operator">=</span>i<span class="token operator">-</span>l2<span class="token punctuation">;</span>
+	<span class="token keyword">int</span> rlen<span class="token operator">=</span>h2<span class="token operator">-</span>i<span class="token punctuation">;</span>
+
+	<span class="token comment">//递归建立左右子树，若len=0,则左右结点置为NULL</span>
+	<span class="token keyword">if</span><span class="token punctuation">(</span>llen<span class="token punctuation">)</span>
+		root<span class="token operator">-></span>lchild<span class="token operator">=</span><span class="token function">PreInCreate</span><span class="token punctuation">(</span>Elemtype A<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> Elemtype B<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+	 	l1<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">,</span> l1<span class="token operator">+</span>llen<span class="token punctuation">,</span> l2<span class="token punctuation">,</span> l2<span class="token operator">+</span>llen<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+	<span class="token keyword">else</span>
+		root<span class="token operator">-></span>lchild<span class="token operator">=</span><span class="token constant">NULL</span><span class="token punctuation">;</span>
+	<span class="token keyword">if</span><span class="token punctuation">(</span>rlen<span class="token punctuation">)</span>
+		root<span class="token operator">-></span>rchild<span class="token operator">=</span><span class="token function">PreInCreate</span><span class="token punctuation">(</span>Elemtype A<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span> Elemtype B<span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+		 h1<span class="token operator">-</span>rlen<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">,</span> h1<span class="token punctuation">,</span> h2<span class="token operator">-</span>rlen<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">,</span> h2<span class="token punctuation">)</span><span class="token punctuation">;</span>
+	<span class="token keyword">else</span>	
+		root<span class="token operator">-></span>rchild<span class="token operator">=</span><span class="token constant">NULL</span><span class="token punctuation">;</span>
+
+	<span class="token keyword">return</span> root<span class="token punctuation">;</span> 
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
   </div>
 
   
@@ -261,7 +289,7 @@
       lightbox: true
     };
   </script>
-  <script src="/js/theme.js?v=2.6.0" defer></script>
+  <script src="/js/theme.js?v=2.7.0" defer></script>
   
 </body>
 </html>

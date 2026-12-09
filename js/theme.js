@@ -169,11 +169,32 @@
   };
 
   function codeLangLabel(block) {
-    var cls = String(block.className || '').replace(/\bhighlight\b/g, '').trim();
     var code = $('code', block);
-    if (!cls && code) cls = String(code.className || '').replace(/\bhljs\b/g, '').trim();
-    var token = (cls.split(/\s+/)[0] || '').toLowerCase();
+    // prism: <pre class="line-numbers language-cpp">，语言在 data-language 或 language-* class
+    var pre = block.tagName === 'PRE' ? block : $('pre', block);
+    var token = '';
+    if (pre && pre.getAttribute('data-language')) token = pre.getAttribute('data-language').toLowerCase();
+    if (!token && pre) {
+      var m = /(?:^|\s)language-([^\s]+)/.exec(String(pre.className || ''));
+      if (m) token = m[1].toLowerCase();
+    }
+    if (!token && code) {
+      var m2 = /(?:^|\s)language-([^\s]+)/.exec(String(code.className || ''));
+      if (m2) token = m2[1].toLowerCase();
+    }
+    if (!token) {
+      // highlight.js: <figure class="highlight cpp">，取 highlight 之外的类名
+      var cls = String(block.className || '').replace(/\bhighlight\b/g, '').trim();
+      token = (cls.split(/\s+/)[0] || '').toLowerCase();
+    }
     return CODE_LANG_MAP[token] || (token ? token.toUpperCase() : 'Code');
+  }
+
+  // prismjs 输出自带 .line-numbers-rows（每个空 span 对应一行），
+  // 只需给它编号文本，样式由 CSS 负责。highlight.js 结构不经过这里。
+  function initPrismLineNumbers() {
+    var rows = $$('.line-numbers-rows > span', $('#post-content') || doc);
+    rows.forEach(function (row, i) { row.setAttribute('data-n', String(i + 1)); });
   }
 
   function initCopyCode() {
@@ -216,14 +237,12 @@
       wrap.appendChild(body);
       body.appendChild(block);
 
-      // 手机端默认自动换行：窄屏不用来回划也能看全代码；点「换行」可切回横向滚动
-      if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
-        wrap.classList.add('is-wrapped');
-      }
+      // 默认横向滚动：行号 sticky 固定、与代码逐行对齐；想整行看完可点「自动换行」
+      // （换行模式下会隐藏行号，因为折行后逻辑行与视觉行不再一一对应）
       var wrapBtn = doc.createElement('button');
       wrapBtn.type = 'button';
       wrapBtn.className = 'code-toggle code-wrap-btn';
-      wrapBtn.textContent = wrap.classList.contains('is-wrapped') ? '横向滚动' : '自动换行';
+      wrapBtn.textContent = '自动换行';
       wrapBtn.addEventListener('click', function () {
         var wrapped = wrap.classList.toggle('is-wrapped');
         wrapBtn.textContent = wrapped ? '横向滚动' : '自动换行';
@@ -665,6 +684,7 @@
     initMenu();
     initScroll();
     initToc();
+    initPrismLineNumbers();
     initCopyCode();
     initLightbox();
     initSearch();
