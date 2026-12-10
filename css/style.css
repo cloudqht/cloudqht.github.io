@@ -1775,8 +1775,6 @@ html[data-theme='dark'] {
 @media (max-width: 640px) {
   .novel-title { font-size: 22px; }
   .novel-grid { grid-template-columns: 1fr; }
-  .nv-toolbar { gap: 8px; }
-  .nv-line-btn { display: none; }
   .nv-chapter-title { font-size: 19px; margin-bottom: 20px; }
   .nv-nav-btn { font-size: 13px; }
 }
@@ -1834,6 +1832,12 @@ html[data-theme='dark'] {
 .nv-nav-top .nv-nav-btn { padding: 9px 13px; }
 .nv-nav-top .nv-nav-title { font-size: 13px; }
 @media (max-width: 640px) {
+  /* 工具栏允许换行，保留字号与行距按钮，不再把「行距」藏掉 */
+  .nv-toolbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+  .nv-chapter-label { flex: 1 1 100%; order: -1; }
+  .nv-toolbar-right { flex: 1; justify-content: flex-end; gap: 6px; }
+  .nv-font-label { display: none; }
+  .nv-line-btn { display: inline-flex; padding: 5px 8px; }
   .nv-nav-top { margin-bottom: 22px; }
   .nv-nav-top .nv-nav-btn { padding: 8px 10px; }
   .nv-nav-top .nv-nav-title { font-size: 12px; }
