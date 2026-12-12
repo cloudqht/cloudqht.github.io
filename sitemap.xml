@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   
   <url>
+    <loc>https://cloudqht.github.io/2026/12/12/%E6%8A%95%E8%B5%84%E5%B7%A5%E5%85%B7%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E4%B8%8E%E8%A7%A3%E7%AD%94/</loc>
+    
+    <lastmod>2026-12-12</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://cloudqht.github.io/tags/</loc>
     
     <lastmod>2026-12-12</lastmod>
@@ -92,7 +101,7 @@
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/2026/12/06/%E9%9F%B3%E4%B9%90%E6%B5%8B%E8%AF%95/</loc>
+    <loc>https://cloudqht.github.io/2019/03/05/%E6%B1%82%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%9C%80%E9%95%BF%E9%87%8D%E5%A4%8D%E4%B8%B2%E6%A8%A1%E6%9D%BF/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -101,7 +110,7 @@
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/2019/03/05/%E6%B1%82%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%9C%80%E9%95%BF%E9%87%8D%E5%A4%8D%E4%B8%B2%E6%A8%A1%E6%9D%BF/</loc>
+    <loc>https://cloudqht.github.io/2026/12/06/%E9%9F%B3%E4%B9%90%E6%B5%8B%E8%AF%95/</loc>
     
     <lastmod>2026-12-12</lastmod>
     
@@ -385,14 +394,14 @@
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/tags/Linux/</loc>
+    <loc>https://cloudqht.github.io/tags/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/tags/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/</loc>
+    <loc>https://cloudqht.github.io/tags/Linux/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -421,6 +430,34 @@
   
   <url>
     <loc>https://cloudqht.github.io/tags/%E4%BA%8C%E5%8F%89%E6%A0%91/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://cloudqht.github.io/tags/GitHub-Pages/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://cloudqht.github.io/tags/ETF/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://cloudqht.github.io/tags/%E8%82%A1%E6%81%AF%E7%8E%87/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://cloudqht.github.io/tags/%E5%B8%82%E8%B5%9A%E7%8E%87/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -485,14 +522,14 @@
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/categories/Linux/</loc>
+    <loc>https://cloudqht.github.io/categories/git/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
   </url>
   
   <url>
-    <loc>https://cloudqht.github.io/categories/git/</loc>
+    <loc>https://cloudqht.github.io/categories/Linux/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>
@@ -521,6 +558,13 @@
   
   <url>
     <loc>https://cloudqht.github.io/categories/%E5%88%B7%E9%A2%98/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+  
+  <url>
+    <loc>https://cloudqht.github.io/categories/%E6%8A%95%E8%B5%84/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.2</priority>

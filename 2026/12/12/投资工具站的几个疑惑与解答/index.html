@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+
+
+
+<title>投资工具站的几个疑惑与解答 · 九华龙吟阁</title>
+<meta name="description" content="遍履城山不求仙，独羁花月欲穷年。">
+<meta name="author" content="cloudqht">
+<meta name="keywords" content="博客, Java, 算法, 随笔">
+<meta name="generator" content="Hexo">
+
+<!-- Open Graph -->
+<meta property="og:type" content="article">
+<meta property="og:title" content="投资工具站的几个疑惑与解答 · 九华龙吟阁">
+<meta property="og:description" content="遍履城山不求仙，独羁花月欲穷年。">
+<meta property="og:url" content="https://cloudqht.github.io/2026/12/12/%E6%8A%95%E8%B5%84%E5%B7%A5%E5%85%B7%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E4%B8%8E%E8%A7%A3%E7%AD%94/">
+<meta property="og:site_name" content="九华龙吟阁">
+<meta property="article:published_time" content="2026-12-12T10:30:00.000Z">
+
+<link rel="canonical" href="https://cloudqht.github.io/2026/12/12/%E6%8A%95%E8%B5%84%E5%B7%A5%E5%85%B7%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E4%B8%8E%E8%A7%A3%E7%AD%94/">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="九华龙吟阁" href="/atom.xml">
+
+<link rel="stylesheet" href="/css/style.css?v=2.9.1">
+
+
+<style>
+  :root {
+    --accent: #01579f;
+    --font-sans: &#34;PingFang SC&#34;, &#34;Helvetica Neue&#34;, &#34;Segoe UI&#34;, &#34;Hiragino Sans GB&#34;, &#34;Source Han Sans CN&#34;, &#34;Microsoft YaHei&#34;, &#34;STHeiti&#34;, &#34;WenQuanYi Micro Hei&#34;, sans-serif;
+    --font-serif: &#34;Noto Serif SC&#34;, &#34;Songti SC&#34;, &#34;Times New Roman&#34;, Cambria, Georgia, &#34;STSong&#34;, serif;
+    --font-mono: &#34;JetBrains Mono&#34;, &#34;Fira Code&#34;, &#34;Cascadia Code&#34;, &#34;SFMono-Regular&#34;, Menlo, Consolas, &#34;Liberation Mono&#34;, monospace;
+  }
+</style>
+
+<!-- 在样式加载前应用已保存的深色模式，避免闪白 -->
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme-mode');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  
+  <div class="reading-progress" id="reading-progress"><span></span></div>
+  
+
+  <div class="shell">
+    <header class="site-header">
+      <div class="brand">
+        <a class="brand-logo" href="/">九华龙吟阁</a>
+        
+        <p class="brand-sub">都付了黄卷与青灯</p>
+        
+      </div>
+
+      <nav class="nav" id="nav">
+        
+        
+        <a class="nav-item" href="/">
+          <svg class="ico ico-home" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg><span>首页</span>
+        </a>
+        
+        
+        
+        <a class="nav-item" href="/archives/">
+          <svg class="ico ico-archive" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4.5" rx="1.2"/><path d="M4.5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h12A1.5 1.5 0 0 0 19.5 19V8.5"/><path d="M9.5 12.5h5"/></svg><span>归档</span>
+        </a>
+        
+        
+        
+        <a class="nav-item" href="/categories/">
+          <svg class="ico ico-category" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h3.6l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span>分类</span>
+        </a>
+        
+        
+        
+        <a class="nav-item" href="/tags/">
+          <svg class="ico ico-tag" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0l-7.2-7.2A2 2 0 0 1 2.8 12V4.8A2 2 0 0 1 4.8 2.8H12a2 2 0 0 1 1.4.6l7.2 7.2a2 2 0 0 1 0 2.8Z"/><circle cx="7.6" cy="7.6" r="1.3"/></svg><span>标签</span>
+        </a>
+        
+        
+        
+        <a class="nav-item" href="/novels/">
+          <svg class="ico ico-book" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H5.5A1.5 1.5 0 0 1 4 18.5Z"/><path d="M4 17.5A1.5 1.5 0 0 1 5.5 16H20"/></svg><span>小说</span>
+        </a>
+        
+        
+        
+        <div class="nav-group">
+          <button class="nav-item nav-group-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+            <svg class="ico ico-chart" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20V4"/><path d="M3.5 20h17"/><path d="m7 15.5 4-4.5 3 2.5 5-6"/><path d="M15.5 7.5H19V11"/></svg><span>投资</span><svg class="ico ico-arrowDown" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+          </button>
+          <div class="nav-dropdown">
+            
+            <a class="nav-item nav-dropdown-item" href="https://cloudqht.github.io/dividend-calculator/">
+              <svg class="ico ico-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11 6.8"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg><span>股息计算器</span>
+            </a>
+            
+            <a class="nav-item nav-dropdown-item" href="https://cloudqht.github.io/etf-dashboard-auto/">
+              <svg class="ico ico-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11 6.8"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg><span>ETF 仪表盘</span>
+            </a>
+            
+            <a class="nav-item nav-dropdown-item" target="_blank" rel="noopener" href="https://fund.taifua.com/">
+              <svg class="ico ico-link" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7L11 6.8"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/></svg><span>全球资产看板</span>
+            </a>
+            
+          </div>
+        </div>
+        
+        
+        
+        <a class="nav-item" href="/about/">
+          <svg class="ico ico-user" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20.2c.6-3.6 3.6-5.7 7.2-5.7s6.6 2.1 7.2 5.7"/></svg><span>关于</span>
+        </a>
+        
+        
+      </nav>
+
+      <div class="header-tools">
+        
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+          <svg class="ico ico-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+          <svg class="ico ico-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+        </button>
+        
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="菜单" aria-expanded="false">
+          <svg class="ico ico-list" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout has-toc">
+      <main class="main" id="main">
+        
+
+<article class="post-single">
+  <header class="post-head">
+    <h1 class="post-title">投资工具站的几个疑惑与解答</h1>
+    <div class="post-meta">
+      <span class="meta-item"><svg class="ico ico-calendar" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg><time datetime="2026-12-12T10:30:00.000Z">2026-12-12</time></span>
+      
+      <span class="meta-item"><svg class="ico ico-folder" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A2 2 0 0 1 5 5.5h3.6l1.8 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+        <a href="/categories/%E6%8A%95%E8%B5%84/">投资</a>
+      </span>
+      
+      <span class="meta-item"><svg class="ico ico-clock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>阅读时间 6 分钟</span>
+      
+    </div>
+  </header>
+
+  <div class="post-content" id="post-content">
+    <p>最近把两个投资工具（真实股息率计算器、ETF 估值仪表盘）挂到博客菜单下，顺手把几个常被问到的原理性问题整理成这篇。与其零散回答，不如一次讲透。</p>
+<h2 id="一、这些页面到底部署在哪？"><a href="#一、这些页面到底部署在哪？" class="headerlink" title="一、这些页面到底部署在哪？"></a>一、这些页面到底部署在哪？</h2><p>博客前端是 <code>cloudqht.github.io</code>，两个工具是它下面的<strong>项目子路径</strong>：</p>
+<ul>
+<li><code>cloudqht.github.io/dividend-calculator/</code> —— 股息计算器</li>
+<li><code>cloudqht.github.io/etf-dashboard-auto/</code> —— ETF 仪表盘</li>
+</ul>
+<p>GitHub Pages 的用户站点是 <code>&lt;用户名&gt;.github.io</code>，每个仓库还能再开一个项目站点，地址正好就是 <code>&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code>。也就是说，它们天然就在博客域名的子路径下，<strong>不需要反向代理，也不需要改域名</strong>，只要在各自仓库的 Settings → Pages 里开启即可。博客菜单里的「投资」下拉分组，只是指向这两个地址的普通外链。</p>
+<h2 id="二、screener-daily-yml-是在本地电脑跑，还是-GitHub-上跑？"><a href="#二、screener-daily-yml-是在本地电脑跑，还是-GitHub-上跑？" class="headerlink" title="二、screener_daily.yml 是在本地电脑跑，还是 GitHub 上跑？"></a>二、screener_daily.yml 是在本地电脑跑，还是 GitHub 上跑？</h2><p><strong>完全在 GitHub 的服务器上跑，和你的本地电脑无关。</strong> 哪怕你关机、断网，它照样每天执行。</p>
+<p>这是 GitHub Actions（自动化任务）在起作用。可以把它理解成 GitHub 免费提供的一台云端电脑，按 <code>.github/workflows/</code> 里的 yml 文件定时开机干活。对于股息计算器：</p>
+<ol>
+<li><code>screener_daily.yml</code> 每个工作日 18:30（北京时间）自动启动；</li>
+<li>云端机先从你仓库的 Release 下载 <code>screener.db</code>（一个约 177MB 的 SQLite 数据库），这是全 A 股的估值快照缓存；</li>
+<li>跑选股器，用当天行情刷新数据，产出严格&#x2F;宽口径两套结果（CSV）；</li>
+<li>转成 <code>site/screener/*.json</code> 提交回仓库；</li>
+<li>再显式触发 <code>pages.yml</code>，把 <code>dividend-calculator/site</code> 目录发布成 GitHub Pages。</li>
+</ol>
+<p>ETF 仪表盘更简单：<code>update.yml</code> 定时抓取数据 → 算指标 → 写出 <code>docs/assets.csv</code> → 提交；它的 Pages 配的是 <code>main</code> 分支的 <code>/docs</code> 目录，检测到 push 就自动重建发布。</p>
+<p>关键点：<strong>两个站都是纯静态页面，没有后端</strong>。定时任务只是把数据算好写成 CSV&#x2F;JSON 提交进仓库，Pages 负责把静态文件发出去，浏览器里的 JS 直接读这些文件渲染。所以数据更新和页面部署是解耦的，这也是 fork 之后能立刻跑起来的原因。</p>
+<h2 id="三、为什么要一个-177MB-的大文件，还会越来越大吗？"><a href="#三、为什么要一个-177MB-的大文件，还会越来越大吗？" class="headerlink" title="三、为什么要一个 177MB 的大文件，还会越来越大吗？"></a>三、为什么要一个 177MB 的大文件，还会越来越大吗？</h2><p><code>screener.db</code> 是「每日选股器」的全 A 股数据快照缓存，不是网站本体。里面有约 5500 只股票的多张快照表，其中最大的一张存的是每只股票多年、多报告期的完整财报原始 JSON（利润表、现金流、分红）。如果每次都从网络重抓这些历史数据，全量刷新要几个小时；存成快照后，每天只需增量刷新行情就能出结果。</p>
+<p>它超过 Git 的 100MB 单文件限制，所以放在 Release 而不是仓库里。至于会不会越来越大——不会：</p>
+<ul>
+<li>每天任务把更新后的库<strong>覆盖回同名 asset</strong> <code>screener.db</code>，主库永远只有一份，自增自维护；</li>
+<li>同时把上一版另存为 <code>screener_YYYYMMDD.db</code> 备份，并自动删除 7 天前的旧备份；</li>
+<li>因此稳定在「1 份主库 + 最多 7 份历史备份」，约 1.4GB 上限，之后不再增长。</li>
+</ul>
+<p>fork 不会继承 Release，所以当初我帮你把这份种子数据库从原仓库搬运到了你自己的 Release，之后就全自动了。</p>
+<h2 id="四、ETF-的个数为什么是固定的？能改吗？"><a href="#四、ETF-的个数为什么是固定的？能改吗？" class="headerlink" title="四、ETF 的个数为什么是固定的？能改吗？"></a>四、ETF 的个数为什么是固定的？能改吗？</h2><p>仪表盘里的指数来自仓库的 <code>config/indices.yaml</code> 配置文件，每个指数写清楚代码、估值源代码、行情符号和对应的 ETF。原来配了 20 个，现在扩充到了 <strong>35 个</strong>（新增新能源车、中证白酒、中证军工、中证银行、上证50、深证100、国企指数、中国互联等热门标的）。</p>
+<p>同时给表格加了<strong>点击表头排序</strong>（PE、PB、百分位、股息率、ROE、回撤、评分都能点）和<strong>搜索框 + 估值筛选</strong>（全部&#x2F;低估&#x2F;中性&#x2F;高估），找哪只看哪个更方便。</p>
+<p>要继续加指数，只要按格式往 <code>config/indices.yaml</code> 里追加条目即可，前提是蛋卷估值源（<code>danjuanfunds.com</code> 的公开 API）里有这个指数的估值数据——目前它支持约 60 多个指数。</p>
+<h2 id="五、市赚率（PR）到底科不科学？"><a href="#五、市赚率（PR）到底科不科学？" class="headerlink" title="五、市赚率（PR）到底科不科学？"></a>五、市赚率（PR）到底科不科学？</h2><p>这是最值得展开的一个问题。市赚率是本工具原创作者引入的一个估值指标，公式有三层：</p>
+<figure class="highlight abnf"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs abnf">基础市赚率 <span class="hljs-operator">=</span> PE_TTM / ROE_latest<br>修正市赚率 <span class="hljs-operator">=</span> N × PE_TTM / ROE_latest<br>PB-市赚率  <span class="hljs-operator">=</span> PB / ROE² × <span class="hljs-number">100</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>它的合理性有，但需要冷静看待。</strong></p>
+<p>先说直觉：PE（市盈率）除以 ROE（净资产收益率），量纲上大致等于「按当前盈利能力回本需要多少年 × 一个调整」。ROE 高的公司，市场愿意给更高 PE 是合理的，所以 PE&#x2F;ROE 试图做一个跨行业可比的「便宜程度」度量。这个思路本身有经济学直觉支撑，比单看 PE 要周全一些。</p>
+<p><strong>但它的构建方式有明显局限：</strong></p>
+<ol>
+<li><p><strong>N 因子是经验公式，不是理论推导。</strong> 修正市赚率里的 N &#x3D; 50% &#x2F; 股利支付率（取值 1.0<del>2.0），是发明人自认的经验系数，没有学术出处。50% 的基准取自贵州茅台的多年平均分红率，逻辑是「赚真钱的公司分红大方」。支付率越低，N 越大，PR 被抬高。这意味着银行这类支付率只有 20%</del>30% 的行业，修正 PR 会被放大近一倍——用统一的 0.5&#x2F;1.0&#x2F;3.0 阈值去卡它们，其实不公平。</p>
+</li>
+<li><p><strong>它的阈值是回测标定出来的，不是数学定理。</strong> 0.5 以下算低估、1.0~3.0 算合理这些分档，来自单因子回测，换一个市场或时间段未必成立。</p>
+</li>
+<li><p><strong>实测证据并不支持「PR 越严收益越好」。</strong> 项目自己的回测（V4 报告）给出了一组扎实的数据：在高股息股票池里，只用股息率 &gt;5% 筛（②层），年化收益 10.83%；再加一层 PR ≤ 1（③层），年化反而降到 <strong>7.3%</strong>。也就是说，在这套数据上，PR 过滤是<strong>拖累收益</strong>的，不是 enhancer。原因之一是它把银行、保险等低支付率但高股息的板块成批剔掉了——那恰好是回测里表现最差的「剔除金融」变体。</p>
+</li>
+</ol>
+<p><strong>所以项目现在的处理是务实且诚实的：</strong> 选股判据一律用<strong>基础市赚率</strong> PE&#x2F;ROE，因为阈值就是在基础 PR 上标定的；修正市赚率只做页面展示，不进筛选逻辑；并且新推出的「宽口径」选股干脆<strong>不把 PR 作为硬条件</strong>，只把 PR 值写出来供参考。这个决定背后的态度值得认可：一个指标如果回测证明无效，就应该降级为参考，而不是硬塞进规则里自我安慰。</p>
+<p>给使用者的建议：<strong>把市赚率当成一个辅助观察角度，而不是买卖依据。</strong> 尤其注意它的适用边界——修正 PR 只适用于 ROE 稳定、分红大方的成熟价值股；对周期股、科技股、成长股基本失效。周期股要用 5 年 ROE 中位数来平滑单年失真。任何单一指标都不该独立决策，股息率、估值分位、盈利质量、行业前景要一起看。</p>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><ul>
+<li>三个站点都是 GitHub Pages 静态站，通过子路径挂在博客下，无需代理；</li>
+<li>定时任务跑在 GitHub 云端，本地关机也不影响；</li>
+<li>177MB 的数据库是数据快照缓存，放 Release 且自动滚动覆盖，不会无限膨胀；</li>
+<li>ETF 指数从 20 个扩到 35 个，并加了排序和筛选；</li>
+<li>市赚率是有直觉依据但经验色彩浓厚的指标，回测显示其硬过滤作用有限，宜作参考不宜作依据。</li>
+</ul>
+
+  </div>
+
+  
+  <div class="post-tags post-tags-bottom">
+    
+    <a class="tag-chip" href="/tags/GitHub-Pages/">#GitHub Pages</a>
+    
+    <a class="tag-chip" href="/tags/ETF/">#ETF</a>
+    
+    <a class="tag-chip" href="/tags/%E8%82%A1%E6%81%AF%E7%8E%87/">#股息率</a>
+    
+    <a class="tag-chip" href="/tags/%E5%B8%82%E8%B5%9A%E7%8E%87/">#市赚率</a>
+    
+  </div>
+  
+
+  
+  <div class="post-copyright">
+    <p><strong>作者</strong>：cloudqht</p>
+    <p><strong>链接</strong>：<a href="https://cloudqht.github.io/2026/12/12/%E6%8A%95%E8%B5%84%E5%B7%A5%E5%85%B7%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E4%B8%8E%E8%A7%A3%E7%AD%94/">https://cloudqht.github.io/2026/12/12/%E6%8A%95%E8%B5%84%E5%B7%A5%E5%85%B7%E7%AB%99%E7%9A%84%E5%87%A0%E4%B8%AA%E7%96%91%E6%83%91%E4%B8%8E%E8%A7%A3%E7%AD%94/</a></p>
+    <p><strong>版权</strong>：本文采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> 许可协议，转载请注明出处。</p>
+  </div>
+  
+
+  
+  <nav class="post-nav">
+    <span class="post-nav-item is-empty"></span>
+    
+    <a class="post-nav-item next" href="/2026/12/06/hexo8%E6%B5%8B%E8%AF%95/">
+      <span class="post-nav-label">下一篇 <svg class="ico ico-arrowRight" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span>
+      <span class="post-nav-title">hexo8测试</span>
+    </a>
+    
+  </nav>
+  
+</article>
+
+
+<script>
+  window.__NEED_MATH__ = /(\$\$[\s\S]+?\$\$|\$[^$\n]+\$|\\\(|\\\[)/.test(document.getElementById('post-content').textContent || '');
+  if (window.__NEED_MATH__) {
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+    document.head.appendChild(l);
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js';
+    s.defer = true;
+    s.onload = function () {
+      var a = document.createElement('script');
+      a.src = 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js';
+      a.onload = function () {
+        renderMathInElement(document.getElementById('post-content'), {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\[', right: '\\]', display: true },
+            { left: '\\(', right: '\\)', display: false }
+          ],
+          throwOnError: false
+        });
+      };
+      document.head.appendChild(a);
+    };
+    document.head.appendChild(s);
+  }
+</script>
+
+
+      </main>
+
+      
+    </div>
+
+    <footer class="site-footer">
+  <p class="footer-line">
+    <span>© 2018–2026</span>
+    <span class="dot">·</span>
+    <span>cloudqht</span>
+    
+    <span class="dot">·</span>
+    <span>由 <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a> 驱动</span>
+    
+  </p>
+  
+</footer>
+
+  </div>
+
+  
+  <aside class="toc-panel" id="toc-panel" aria-label="文章目录">
+    <div class="toc-title"><svg class="ico ico-list" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg> 目录</div>
+    <nav class="toc" id="toc"></nav>
+  </aside>
+  
+
+  <button class="to-top" id="to-top" type="button" aria-label="回到顶部">
+    <svg class="ico ico-arrowUp" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">
+      <svg class="ico ico-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <img alt="">
+  </div>
+
+  
+  <div class="search-overlay" id="search-overlay" hidden>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <svg class="ico ico-search" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input type="search" id="search-input" placeholder="搜索文章标题、标签、正文…" autocomplete="off" spellcheck="false">
+        <kbd class="search-esc">ESC</kbd>
+      </div>
+      <div class="search-results" id="search-results">
+        <p class="search-hint">输入关键词开始搜索，支持标题 / 分类 / 标签 / 正文。</p>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    window.__THEME__ = {
+      root: '/',
+      search: true,
+      searchLimit: 20,
+      tocDepth: 3,
+      copyCode: true,
+      lightbox: true
+    };
+  </script>
+  <script src="/js/theme.js?v=2.9.1" defer></script>
+  
+</body>
+</html>
