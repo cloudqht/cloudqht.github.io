@@ -10,7 +10,7 @@
   <rights>All rights reserved 2026, cloudqht</rights>
   <subtitle>都付了黄卷与青灯</subtitle>
   <title>九华龙吟阁</title>
-  <updated>2026-12-07T12:33:01.577Z</updated>
+  <updated>2026-12-12T04:56:13.029Z</updated>
   <entry>
     <author>
       <name>cloudqht</name>
@@ -26,7 +26,7 @@
       <![CDATA[<p>ai大人升级了我的博客，主题也给我重写了，感谢ai大人</p>]]>
     </summary>
     <title>hexo8测试</title>
-    <updated>2026-12-07T12:33:01.577Z</updated>
+    <updated>2026-12-12T04:56:13.029Z</updated>
   </entry>
   <entry>
     <author>
@@ -46,7 +46,7 @@
 <p><audio controls="" preload="metadata" src="/music/2026-12/2f37de82-43ed-42a0-bc33-bb5e994932f7.mp3"]]>
     </summary>
     <title>音乐测试</title>
-    <updated>2026-12-10T10:58:48.331Z</updated>
+    <updated>2026-12-12T04:56:13.056Z</updated>
   </entry>
   <entry>
     <author>
@@ -65,7 +65,7 @@
 <p><img src="/images/posts/2026-12/6762aa31-1f9f-48a6-933]]>
     </summary>
     <title>hexo writer发布</title>
-    <updated>2026-12-06T02:46:15.433Z</updated>
+    <updated>2026-12-12T04:56:13.029Z</updated>
   </entry>
   <entry>
     <author>
@@ -83,7 +83,7 @@
       <![CDATA[<p>轻度ai用户vscode蹬一蹬免费的copilot和哈吉米的免费反重力得了<br>烂workbuddy还分国内外版我真是</p>]]>
     </summary>
     <title>vscode-hexo</title>
-    <updated>2026-12-06T02:44:21.048Z</updated>
+    <updated>2026-12-12T04:56:13.052Z</updated>
   </entry>
   <entry>
     <author>
@@ -104,7 +104,7 @@
 <li>当@Lazy 放在@Autowi]]>
     </summary>
     <title>@Lazy注解-解决循环依赖</title>
-    <updated>2026-12-05T09:23:32.828Z</updated>
+    <updated>2023-04-20T01:37:15.525Z</updated>
   </entry>
   <entry>
     <author>
@@ -125,7 +125,7 @@
 <p>后，使用<code>@Before</c]]>
     </summary>
     <title>AOP后获取代理bean的原始对象</title>
-    <updated>2026-12-06T10:16:33.285Z</updated>
+    <updated>2026-12-12T04:56:13.028Z</updated>
   </entry>
   <entry>
     <author>
@@ -146,7 +146,7 @@
     <title>
       <![CDATA[maven <scope>大坑]]>
     </title>
-    <updated>2026-12-06T10:16:33.291Z</updated>
+    <updated>2026-12-12T04:56:13.052Z</updated>
   </entry>
   <entry>
     <author>
@@ -164,7 +164,7 @@
       <![CDATA[<p>@EnableConfigurationProperties({ConfigBean.class})<br>后才能@ConfigurationProperties(prefix&#x3D;”xxx”)<br>而后才能@Autowired注入<br>具体：<a href="h]]>
     </summary>
     <title>@EnableConfigurationProperties注解作用</title>
-    <updated>2023-01-09T12:02:13.124Z</updated>
+    <updated>2023-01-17T01:48:35.844Z</updated>
   </entry>
   <entry>
     <author>
@@ -184,7 +184,7 @@
 <figure class="highlight stylus"><table><tr><td class="gutter"><pre><span class]]>
     </summary>
     <title>jgit remote pull 时错误</title>
-    <updated>2022-11-13T06:35:40.839Z</updated>
+    <updated>2022-11-13T05:54:07.071Z</updated>
   </entry>
   <entry>
     <author>
@@ -201,7 +201,7 @@
       <![CDATA[<p>momoho真是最喜欢的作者之二了<br>龙鳞今不在，鱼目混明珠！</p>]]>
     </summary>
     <title>日照涛掩 龙舞刀妖</title>
-    <updated>2022-10-29T13:47:23.251Z</updated>
+    <updated>2023-01-17T01:48:35.859Z</updated>
   </entry>
   <entry>
     <author>
@@ -223,7 +223,7 @@
 <p>　　「有人倒下啦！」队伍后列一阵嘶哑哑的惊叫，即使疲累不堪，还是有人回头]]>
     </summary>
     <title>天公九-涛生 作者：掩袖工谗</title>
-    <updated>2022-09-25T09:14:29.984Z</updated>
+    <updated>2022-11-13T05:46:32.858Z</updated>
   </entry>
   <entry>
     <author>
@@ -243,7 +243,7 @@
 <p>　　最初，这只是件微不足道的小事。相较于它的无谓与渺小，当时丹州、瀛海为了推举新任天公九首领「十娘」的歧见闹得不可开交，很多九流之民被迫放弃熟悉的外州地盘，随身携带尖刀扁担，因为不知道全面性的冲突何时会揭开序幕。<]]>
     </summary>
     <title>天公九-王掩 作者：掩袖工谗</title>
-    <updated>2022-09-25T09:10:27.141Z</updated>
+    <updated>2022-11-13T05:46:32.863Z</updated>
   </entry>
   <entry>
     <author>
@@ -259,7 +259,7 @@
       <![CDATA[<p>更换秘钥生成算法，使用 ed25519 算法生成<br>ssh-keygen -t ed25519 -C “your email”</p>]]>
     </summary>
     <title>gitee ssh key algorithm problem</title>
-    <updated>2022-09-25T03:26:32.458Z</updated>
+    <updated>2021-10-30T16:45:51.326Z</updated>
   </entry>
   <entry>
     <author>
@@ -275,7 +275,7 @@
       <![CDATA[<p>豫章故郡，洪都新府。星分翼轸，地接衡庐。襟三江而带五湖，控蛮荆而引瓯越。物华天宝，龙光射牛斗之墟；人杰地灵，徐孺下陈蕃之榻。雄州雾列，俊采星驰。台隍枕夷夏之交，宾主尽东南之美。都督阎公之雅望，棨戟遥临；宇文新州之懿范，襜帷暂驻。十旬休假，胜友如云；千里逢迎，高朋满座。腾蛟起]]>
     </summary>
     <title>滕王阁序</title>
-    <updated>2022-09-25T03:26:32.460Z</updated>
+    <updated>2021-10-30T15:05:41.221Z</updated>
   </entry>
   <entry>
     <author>
@@ -292,7 +292,7 @@
       <![CDATA[<p>Linux 防火墙新增端口失败 报错 ModuleNotFoundError: No module named ‘gi’<br>解决方法博客链接:<a href="https://blog.csdn.net/torpidcat/article/details/1058368]]>
     </summary>
     <title>linux开放端口</title>
-    <updated>2022-09-25T03:26:32.459Z</updated>
+    <updated>2020-09-28T13:06:26.747Z</updated>
   </entry>
   <entry>
     <author>
@@ -312,7 +312,7 @@
 <li>在最后面加入两行代码: <figure class="highlight ini"><table><tr><td class="gutter"><pre><span c]]>
     </summary>
     <title>clion配置远程Linux终端调试C++ build乱码解决方法</title>
-    <updated>2022-09-25T03:26:32.458Z</updated>
+    <updated>2020-09-27T05:57:50.334Z</updated>
   </entry>
   <entry>
     <author>
@@ -321,7 +321,7 @@
     <category term="Linux" scheme="https://cloudqht.github.io/categories/Linux/"/>
     <category term="Linux" scheme="https://cloudqht.github.io/tags/Linux/"/>
     <content>
-      <![CDATA[<h3 id="Windows10下github生成SSH公钥"><a href="#Windows10下github生成SSH公钥" class="headerlink" title="Windows10下github生成SSH公钥"></a>Windows10下github生成SSH公钥</h3><ol><li>安装git，从程序目录打开 “Git Bash” </li><li><code>ssh-keygen -t rsa -C &quot;email@email.com&quot; </code>,<a href="mailto:&#101;&#x6d;&#x61;&#x69;&#x6c;&#x40;&#101;&#x6d;&#97;&#x69;&#108;&#x2e;&#99;&#x6f;&#109;">email@email.com</a>是自己github账号 </li><li>提醒你输入key的名称，你可以不用输入，一路回车，就OK了；</li><li>一般会在用户目录下生成三个文件，例如我生成的文件在C:\Users\SmallHacker.ssh目录下 </li><li>进入该用户的目录下用命令cat id_rsa.pub打开文件并复制里面的全部内容； </li><li>打开github账号–&gt;Settings–&gt;SSH and GPG keys–&gt;New SSH key,并把复制好的内容全部粘贴进去</li></ol><h3 id="ssh免密登录"><a href="#ssh免密登录" class="headerlink" title="ssh免密登录"></a>ssh免密登录</h3><figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dockerfile">ssh-keygen -t rsa<br>ssh-<span class="hljs-keyword">copy</span><span class="language-bash">-<span class="hljs-built_in">id</span> -i ~/.ssh/id_rsa.pub root@主机名</span><br></code></pre></td></tr></table></figure>]]>
+      <![CDATA[<h3 id="Windows10下github生成SSH公钥"><a href="#Windows10下github生成SSH公钥" class="headerlink" title="Windows10下github生成SSH公钥"></a>Windows10下github生成SSH公钥</h3><ol><li>安装git，从程序目录打开 “Git Bash” </li><li><code>ssh-keygen -t rsa -C &quot;email@email.com&quot; </code>,<a href="mailto:&#101;&#x6d;&#x61;&#105;&#x6c;&#x40;&#x65;&#x6d;&#97;&#105;&#108;&#x2e;&#x63;&#111;&#x6d;">email@email.com</a>是自己github账号 </li><li>提醒你输入key的名称，你可以不用输入，一路回车，就OK了；</li><li>一般会在用户目录下生成三个文件，例如我生成的文件在C:\Users\SmallHacker.ssh目录下 </li><li>进入该用户的目录下用命令cat id_rsa.pub打开文件并复制里面的全部内容； </li><li>打开github账号–&gt;Settings–&gt;SSH and GPG keys–&gt;New SSH key,并把复制好的内容全部粘贴进去</li></ol><h3 id="ssh免密登录"><a href="#ssh免密登录" class="headerlink" title="ssh免密登录"></a>ssh免密登录</h3><figure class="highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs dockerfile">ssh-keygen -t rsa<br>ssh-<span class="hljs-keyword">copy</span><span class="language-bash">-<span class="hljs-built_in">id</span> -i ~/.ssh/id_rsa.pub root@主机名</span><br></code></pre></td></tr></table></figure>]]>
     </content>
     <id>https://cloudqht.github.io/2020/09/21/ssh%E7%9B%B8%E5%85%B3/</id>
     <link href="https://cloudqht.github.io/2020/09/21/ssh%E7%9B%B8%E5%85%B3/"/>
@@ -330,7 +330,7 @@
       <![CDATA[<h3 id="Windows10下github生成SSH公钥"><a href="#Windows10下github生成SSH公钥" class="headerlink" title="Windows10下github生成SSH公钥"></a>Windows10下github生]]>
     </summary>
     <title>ssh相关</title>
-    <updated>2022-09-25T03:26:32.459Z</updated>
+    <updated>2020-09-21T15:22:55.329Z</updated>
   </entry>
   <entry>
     <author>
@@ -347,7 +347,7 @@
       <![CDATA[<p>一年后更换硬盘，重新捡起以前的博客</p>]]>
     </summary>
     <title>朝游北海暮苍梧</title>
-    <updated>2022-09-25T03:26:32.459Z</updated>
+    <updated>2020-07-25T07:57:44.495Z</updated>
   </entry>
   <entry>
     <author>
@@ -364,7 +364,7 @@
       <![CDATA[<p>环境：virtualbox+ubuntu-18.04.3<br>安装redis:<br>下载：<code>wget http://download.redis.io/releases/redis-4.0.14.tar.gz</code><br>解压：<code>tar -x]]>
     </summary>
     <title>Linux下安装redis踩坑</title>
-    <updated>2026-12-06T10:17:34.172Z</updated>
+    <updated>2026-12-12T04:56:13.029Z</updated>
   </entry>
   <entry>
     <author>
@@ -384,6 +384,6 @@
 <h4 id="递归解题三部曲："><a href="#]]>
     </summary>
     <title>回溯算法</title>
-    <updated>2026-12-06T10:16:33.298Z</updated>
+    <updated>2026-12-12T04:56:13.052Z</updated>
   </entry>
 </feed>
