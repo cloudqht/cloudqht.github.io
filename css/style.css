@@ -16,6 +16,11 @@
   --line-strong: #d6d9de;
   --accent: #01579f;
   --accent-soft: rgba(1, 87, 159, 0.08);
+  --header-bg: rgba(255, 255, 255, .88);
+  --accent-line: #8bafcd;
+  --accent-line-soft: rgba(1, 87, 159, .35);
+  --accent-line-faint: rgba(1, 87, 159, .30);
+  --mark-bg: rgba(255, 216, 77, .55);
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
   --shadow-md: 0 6px 24px rgba(16, 24, 40, 0.08);
   --shadow-lg: 0 18px 48px rgba(16, 24, 40, 0.16);
@@ -47,6 +52,10 @@ html[data-theme="dark"] {
   --line-strong: #333944;
   --accent: #6cb2f0;
   --accent-soft: rgba(108, 178, 240, 0.12);
+  --header-bg: rgba(20, 22, 26, .88);
+  --accent-line: #42607d;
+  --accent-line-soft: rgba(108, 178, 240, .35);
+  --accent-line-faint: rgba(108, 178, 240, .30);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
   --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
@@ -71,6 +80,10 @@ html[data-theme="dark"] {
     --line-strong: #333944;
     --accent: #6cb2f0;
     --accent-soft: rgba(108, 178, 240, 0.12);
+    --header-bg: rgba(20, 22, 26, .88);
+    --accent-line: #42607d;
+    --accent-line-soft: rgba(108, 178, 240, .35);
+    --accent-line-faint: rgba(108, 178, 240, .30);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
     --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.35);
     --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.5);
@@ -170,7 +183,7 @@ kbd {
   align-items: center;
   gap: 24px;
   padding: 18px 0 16px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background-color: var(--header-bg);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
@@ -296,16 +309,15 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   padding-left: 26px;
   padding-right: 6px;
   border-left: 1px solid var(--line);
-  /* 侧栏独立滚动：滚轮停在侧栏上时滚动侧栏，离开时滚动正文 */
+  /* 侧栏独立滚动：滚轮停在侧栏上时滚动侧栏，离开时滚动正文；
+     页面滚到底后继续下滚由 theme.js 把滚轮转移给侧栏。 */
   max-height: calc(100vh - 104px);
   overflow-y: auto;
-  overscroll-behavior-y: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  overscroll-behavior-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.sidebar::-webkit-scrollbar { width: 6px; }
-.sidebar::-webkit-scrollbar-track { background: transparent; }
-.sidebar::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+.sidebar::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 /* ---------- 文章列表 ---------- */
 .post-list { display: flex; flex-direction: column; gap: 8px; }
@@ -399,7 +411,7 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
 }
 .tag-chip:hover {
   color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  border-color: var(--accent-line);
   background: var(--accent-soft);
 }
 .tag-chip sup { margin-left: 2px; font-size: 10px; color: var(--text-faint); }
@@ -483,7 +495,7 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
 
 .post-content a {
   color: var(--accent);
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-bottom: 1px solid var(--accent-line-faint);
 }
 .post-content a:hover { border-bottom-color: var(--accent); }
 
@@ -1209,7 +1221,7 @@ html[data-theme='dark'] {
   transition: all .18s ease;
 }
 .term-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-color: var(--accent-line-soft);
   background: var(--accent-soft);
   transform: translateY(-1px);
 }
@@ -1540,7 +1552,7 @@ html[data-theme='dark'] {
   overflow: hidden;
 }
 .search-result mark {
-  background: color-mix(in srgb, #ffd84d 55%, transparent);
+  background: var(--mark-bg);
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;
@@ -1641,7 +1653,7 @@ html[data-theme='dark'] {
   html.theme-switching *,
   html.theme-switching *::before,
   html.theme-switching *::after {
-    transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+    transition-property: background-color, background-image, color, border-color, fill, stroke, box-shadow !important;
     transition-duration: .3s !important;
     transition-timing-function: ease !important;
   }

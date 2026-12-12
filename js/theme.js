@@ -92,6 +92,42 @@
   }
 
   /* ------------------------------------------------------------------
+     3.5 侧栏滚动接力
+     滚轮停在侧栏上时由浏览器原生滚动侧栏；正文滚到页面底部后继续下滚，
+     把这段滚轮量交给侧栏，让个人简介还能接着往下看。移动端侧栏是静态
+     布局，不启用。
+     ------------------------------------------------------------------ */
+  function initSidebarFollow() {
+    var sidebar = $('.sidebar');
+    if (!sidebar) return;
+
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      // 侧栏自己滚、以及全屏弹层内部的滚动，都不接管
+      if (e.target && e.target.closest && e.target.closest('.sidebar, .search-overlay, .lightbox')) return;
+
+      var style = window.getComputedStyle(sidebar);
+      if (style.position !== 'sticky' || style.overflowY !== 'auto') return;
+
+      var max = sidebar.scrollHeight - sidebar.clientHeight;
+      if (max <= 1) return;
+
+      var root = document.documentElement;
+      var pageY = window.pageYOffset || root.scrollTop || 0;
+      var atBottom = window.innerHeight + pageY >= root.scrollHeight - 2;
+
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 16;       // 按行滚动
+      else if (e.deltaMode === 2) delta *= window.innerHeight; // 按页滚动
+
+      if (atBottom && delta > 0 && sidebar.scrollTop < max - 1) {
+        sidebar.scrollTop = Math.min(max, sidebar.scrollTop + delta);
+        e.preventDefault();
+      }
+    }, { passive: false });
+  }
+
+  /* ------------------------------------------------------------------
      4. 目录（TOC）生成 + 滚动高亮
      ------------------------------------------------------------------ */
   function initToc() {
@@ -693,6 +729,7 @@
     initTheme();
     initMenu();
     initScroll();
+    initSidebarFollow();
     initToc();
     initPrismLineNumbers();
     initCopyCode();
