@@ -294,8 +294,18 @@ html[data-theme="dark"] #theme-toggle .ico-sun { display: block; }
   flex-direction: column;
   gap: 26px;
   padding-left: 26px;
+  padding-right: 6px;
   border-left: 1px solid var(--line);
+  /* 侧栏独立滚动：滚轮停在侧栏上时滚动侧栏，离开时滚动正文 */
+  max-height: calc(100vh - 104px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
+.sidebar::-webkit-scrollbar { width: 6px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
 
 /* ---------- 文章列表 ---------- */
 .post-list { display: flex; flex-direction: column; gap: 8px; }
@@ -1561,6 +1571,9 @@ html[data-theme='dark'] {
     padding: 28px 0 0;
     border-left: 0;
     border-top: 1px solid var(--line);
+    max-height: none;
+    overflow-y: visible;
+    overscroll-behavior-y: auto;
   }
   .widget-profile { grid-column: 1 / -1; }
 }
@@ -1618,6 +1631,20 @@ html[data-theme='dark'] {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ---------- 主题切换：全站统一颜色过渡 ----------
+   切深浅色时给 <html> 临时加 .theme-switching，让所有元素的
+   背景/文字/边框/图标颜色按同一时长一起变化，避免顶栏先变、其余后变。 */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+    transition-duration: .3s !important;
+    transition-timing-function: ease !important;
+  }
 }
 
 /* ==========================================================================

@@ -18,12 +18,22 @@
   function initTheme() {
     var btn = $('#theme-toggle');
     if (!btn) return;
+    var switchTimer = null;
 
     btn.addEventListener('click', function () {
       var isDark = html.getAttribute('data-theme') === 'dark' ||
         (html.getAttribute('data-theme') === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches);
       var next = isDark ? 'light' : 'dark';
+
+      // 全站统一变色：切换期间临时给 <html> 加类，让所有颜色按同一时长过渡。
+      // 无动画偏好（prefers-reduced-motion）下 CSS 里该类不生效，立即切换。
+      if (switchTimer) clearTimeout(switchTimer);
+      html.classList.add('theme-switching');
       html.setAttribute('data-theme', next);
+      switchTimer = setTimeout(function () {
+        html.classList.remove('theme-switching');
+      }, 340);
+
       try { localStorage.setItem('theme-mode', next); } catch (e) {}
     });
   }
